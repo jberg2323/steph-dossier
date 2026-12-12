@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steph and JerBear</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Steph">
+<meta name="theme-color" content="#3B1F2B">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#3B1F2B; --moss:#A8324E; --mint:#F8F1F2; --paper:#FDFAFA; --gold:#D9A441; --ink:#2A1620;
+  --bg:var(--mint); --card:var(--paper); --fg:var(--ink); --muted:#7A6570; --line:#E8D8DC; --accent:var(--moss); --accent-ink:#fff; --hero:var(--forest); --hero-fg:#F8EEF1; --chip:#F3E6E8;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg:#1A0F14; --card:#24161C; --fg:#F1E6EA; --muted:#B39AA5; --line:#3E2A33; --accent:#E8A5B4; --accent-ink:#1A0F14; --hero:#120A0E; --hero-fg:#F1E6EA; --chip:#30202A; color-scheme:dark;
+}}
+:root[data-theme="dark"]{ --bg:#1A0F14; --card:#24161C; --fg:#F1E6EA; --muted:#B39AA5; --line:#3E2A33; --accent:#E8A5B4; --accent-ink:#1A0F14; --hero:#120A0E; --hero-fg:#F1E6EA; --chip:#30202A; color-scheme:dark; }
+html{scroll-padding-top:env(safe-area-inset-top,0px); height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0; background:var(--bg); color:var(--fg); font-family:"DM Sans",-apple-system,"Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; height:100%; -webkit-tap-highlight-color:transparent}
+h1,h2,h3,.serif{font-family:"Fraunces","Iowan Old Style",Georgia,serif; font-weight:400; letter-spacing:-0.01em; margin:0}
+img,svg{max-width:100%}
+button{font:inherit; color:inherit}
+.view{display:none; padding:0 18px 110px}
+.view.active{display:block}
+.inner{max-width:560px; margin:0 auto}
+.hero{background:var(--hero); color:var(--hero-fg); margin:0 -18px; padding:calc(22px + env(safe-area-inset-top,0px)) 18px 26px}
+.hero .inner{display:flex; flex-direction:column; gap:10px}
+.hero h1{font-size:40px; line-height:1; font-variation-settings:"opsz" 144; }
+.hero h1 em{font-style:italic; font-weight:300}
+.hero p.sub{margin:0; color:#E3CBD3; font-size:14px}
+.wheel-wrap{position:relative; width:100%; max-width:340px; margin:8px auto 0}
+.wheel-wrap svg{width:100%; height:auto; display:block}
+.planet{cursor:pointer}
+.planet circle{transition:r .15s}
+.planet.sel circle{stroke:var(--gold); stroke-width:3}
+.planet text{font-family:"Fraunces",Georgia,serif; font-size:13px; fill:#F8EEF1; pointer-events:none}
+.sign-label{font-family:"Fraunces",Georgia,serif; font-size:10px; fill:#C9A3B0}
+.readout{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:12px 14px; min-height:84px}
+.readout h3{font-size:18px; color:var(--gold)}
+.readout p{margin:4px 0 0; font-size:14px; color:#EBD8DE}
+.readout .hint{color:#C9A3B0; font-size:13px}
+.sec{margin-top:26px}
+.sec h2{font-size:28px; line-height:1.1; margin-bottom:6px}
+.lede{color:var(--muted); margin:0 0 14px; font-size:15px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:10px}
+.facts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.fact{background:var(--chip); border-radius:12px; padding:10px 12px}
+.fact b{display:block; font-family:"Fraunces",Georgia,serif; font-weight:500; font-size:20px; line-height:1.1}
+.fact span{font-size:12px; color:var(--muted)}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:14px 2px; gap:10px}
+summary::-webkit-details-marker{display:none}
+summary .t{font-family:"Fraunces",Georgia,serif; font-size:20px}
+summary .s{font-size:13px; color:var(--muted); display:block}
+summary .arrow{width:28px; height:28px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; flex:none; transition:transform .2s}
+details[open] summary .arrow{transform:rotate(45deg); background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+details .body{padding:0 2px 16px; font-size:15px}
+details .body p{margin:0 0 10px}
+.conf{display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:var(--chip); color:var(--muted); margin-left:6px; vertical-align:middle}
+.tag{display:inline-block; font-size:13px; padding:4px 10px; border-radius:999px; background:var(--chip); margin:0 6px 6px 0}
+.ll{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:8px}
+.ll button{background:var(--chip); border:1px solid transparent; border-radius:12px; padding:10px 4px; font-size:12px; line-height:1.15; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:64px}
+.ll button .n{font-family:"Fraunces",Georgia,serif; font-size:22px; font-weight:500; line-height:1}
+.ll button.hot{background:var(--accent); color:var(--accent-ink)}
+.ll-note{font-size:13px; color:var(--muted); margin-top:8px}
+.step{display:flex; gap:12px; align-items:flex-start; padding:14px 2px; border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.chk{flex:none; width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:transparent; display:grid; place-items:center; margin-top:2px}
+.chk svg{opacity:0; transition:opacity .15s}
+.step.done .chk{background:var(--accent)}
+.step.done .chk svg{opacity:1}
+.step.done .txt h3{text-decoration:line-through; text-decoration-color:var(--muted); opacity:.7}
+.step .txt h3{font-size:19px; margin-bottom:3px}
+.step .txt p{margin:0; font-size:14px; color:var(--muted)}
+.step .why{font-size:13px; margin-top:6px; color:var(--fg); background:var(--chip); border-radius:10px; padding:8px 10px}
+.progress{height:8px; background:var(--chip); border-radius:99px; overflow:hidden; margin:10px 0 6px}
+.progress i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
+.burger{display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line)}
+.burger:last-child{border-bottom:1px solid var(--line)}
+.burger .rank{font-family:"Fraunces",Georgia,serif; font-size:24px; width:30px; color:var(--muted); text-align:center}
+.burger .name{flex:1}
+.burger .name b{display:block; font-weight:600}
+.burger .name span{font-size:13px; color:var(--muted)}
+.stars{display:flex; gap:3px}
+.stars button{width:30px; height:34px; border:0; background:none; padding:0; font-size:20px; color:var(--line)}
+.stars button.on{color:var(--gold)}
+.add{display:flex; gap:8px; margin-top:12px}
+.add input{flex:1; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:12px; padding:12px 14px; font:inherit; font-size:16px}
+.btn{border:0; background:var(--accent); color:var(--accent-ink); border-radius:12px; padding:12px 16px; font-weight:600}
+.btn.ghost{background:var(--chip); color:var(--fg)}
+.note{font-size:13px; color:var(--muted)}
+.cats{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px}
+.cats button{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:8px 13px; font-size:14px}
+.cats button.on{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.txtcard{background:var(--hero); color:var(--hero-fg); border-radius:16px; padding:18px 18px 14px; margin-bottom:10px}
+.txtcard p{font-family:"Fraunces",Georgia,serif; font-size:21px; line-height:1.3; margin:0 0 14px; min-height:84px}
+.txtcard .row{display:flex; gap:8px}
+.txtcard .row button{flex:1; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:var(--hero-fg); border-radius:12px; padding:11px; font-weight:600}
+.txtcard .row button.primary{background:var(--gold); color:#1c1a12; border-color:var(--gold)}
+.ideas{margin:0; padding:0; list-style:none}
+.ideas li{padding:10px 0; border-top:1px solid var(--line); font-size:15px}
+.ideas li:first-child{border-top:0}
+.ideas li b{font-weight:600}
+.moon{counter-reset:m}
+.moon .card{display:flex; gap:12px}
+.moon .card::before{counter-increment:m; content:counter(m); font-family:"Fraunces",Georgia,serif; font-size:30px; line-height:1; color:var(--gold); flex:none; width:30px}
+.moon .card h3{font-size:19px; margin-bottom:4px}
+.moon .card p{margin:0; font-size:14px; color:var(--muted)}
+textarea.notes{width:100%; min-height:120px; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:12px; padding:12px 14px; font:inherit; font-size:16px; resize:vertical}
+.src p{margin:0 0 10px; font-size:14px}
+.src b{font-weight:600}
+nav.tabs{position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); display:flex; justify-content:space-around; padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px)); z-index:20}
+nav.tabs button{flex:1; border:0; background:none; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; font-size:10.5px; color:var(--muted); border-radius:12px; min-width:0}
+nav.tabs button svg{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+nav.tabs button.on{color:var(--accent)}
+nav.tabs button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.topbar{position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top,0px); background:var(--hero); z-index:30}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<section class="view active" id="v-chart">
+  <div class="hero"><div class="inner">
+    <h1>Steph &amp; JerBear <em>Dossier</em></h1>
+    <p class="sub">Stephanie Danielle Postles · Apr 23, 1990, 12:20 PM, Salisbury MD · with JerBear, Feb 1, 1982</p>
+    <div class="wheel-wrap"><svg id="wheel" viewBox="0 0 340 340" role="img" aria-label="Natal chart wheel, tap a planet"></svg></div>
+    <div class="readout" id="readout"><h3>Tap a planet</h3><p class="hint">Her planets and yours on one wheel. Start with her Moon, then your Moon.</p></div>
+  </div></div>
+  <div class="inner">
+    <div class="sec">
+      <h2>At a glance</h2>
+      <div class="facts">
+        <div class="fact"><b>Taurus</b><span>Steph's Sun · 3° (Mercury, Venus too)</span></div>
+        <div class="fact"><b>Aquarius</b><span>JB's Sun · 12°</span></div>
+        <div class="fact"><b>Cancer</b><span>Steph's Moon · ~28°, on JB's rising</span></div>
+        <div class="fact"><b>Taurus</b><span>JB's Moon · ~20°, on Steph's Sun/Venus</span></div>
+        <div class="fact"><b>Leo / Cancer</b><span>Rising signs, hers / his</span></div>
+        <div class="fact"><b>1 / 5</b><span>Life Paths, hers / his · both in Year 5</span></div>
+        <div class="fact"><b>6/2 · 6/2</b><span>Same Human Design profile</span></div>
+        <div class="fact"><b>Horse · Dog</b><span>Metal Horse · Water Dog</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>The systems</h2>
+      <p class="lede">Open each one. The parts that disagree are as useful as the parts that rhyme.</p>
+      <details open>
+        <summary><div><span class="t">Astrology</span><span class="s">The keel and the sail</span></div><span class="arrow">+</span></summary>
+        <div class="body">
+          <p><b>Steph: Taurus Sun, Mercury and Venus; Cancer Moon; Leo rising.</b> Solid, sensual, loyal core; a nurturing, feel-everything private self; a bright, warm entrance that leads rooms without trying. Mars in Pisces: fights by withdrawing. Jupiter in Cancer: luck through home.</p>
+          <p><b>JerBear: Aquarius Sun; Taurus Moon; Cancer rising with the North Node on it.</b> Original thinker who wants to fix the system; needs calm and comfort to feel safe; comes across warm, protective and family-first. Venus in Capricorn, Mars in Libra, Jupiter in Scorpio.</p>
+          <p><b>The overlay.</b> Her Moon and Jupiter sit on your Ascendant. Your Moon sits on her Sun and Venus. Your Jupiters trine across water. Your Venus lands on her Saturn-Uranus. The one real square: your Aquarius Sun against her Taurus stellium. You rethink; she keeps. Let her be the keel.</p>
+        </div>
+      </details>
+      <details>
+        <summary><div><span class="t">Numerology</span><span class="s">1 and 5, mirrored</span></div><span class="arrow">+</span></summary>
+        <div class="body">
+          <span class="tag">Steph: Life Path 1 · Birthday 5</span><span class="tag">JB: Life Path 5 · Birthday 1</span><span class="tag">Both: Personal Year 5</span>
+          <p style="margin-top:8px"><b>Mirror image.</b> Her Life Path is your Birthday number and vice versa: each carries the other's main number as a hidden talent. 1 and 5 are both independent and forward-moving; neither wants to be managed. Relationship number 6: home and family.</p>
+          <p><b>Steph's name:</b> Expression 3 (the voice, the host), Soul Urge 7 (a seeker who needs quiet and depth under the warmth), Personality 5 (freedom and energy first).</p>
+          <p><b>Same Personal Year.</b> You're both in a 5 year of change and new chapters, at the same time.</p>
+        </div>
+      </details>
+      <details>
+        <summary><div><span class="t">Human Design</span><span class="s">Same profile, one shared channel</span></div><span class="arrow">+</span></summary>
+        <div class="body">
+          <span class="tag">Both 6/2</span><span class="tag">Steph: Gates 27 / 28</span><span class="tag">JB: Gates 19 / 33</span>
+          <p style="margin-top:8px"><b>Both 6/2.</b> Role Model and Hermit. Same life arc (trial and error, then the roof, then the example), same need for solitude between bursts of being seen. You both go on the roof at the same ages.</p>
+          <p><b>Gates 19 and 27 complete a channel across you.</b> Your need to belong and her instinct to nourish form one circuit. The closest Human Design gets to saying built to run on each other.</p>
+          <p><b>Crosses.</b> Hers: the Unexpected. Yours: the Four Ways. Types not determined; verify at mybodygraph.com.</p>
+        </div>
+      </details>
+      <details>
+        <summary><div><span class="t">Gene Keys</span><span class="s">Two halves of one channel</span></div><span class="arrow">+</span></summary>
+        <div class="body">
+          <p><b>Steph · 27</b> Selfishness → Altruism → Selflessness. Caring without emptying the well. <b>· 28</b> Purposelessness → Totality → Immortality. All in on what matters.</p>
+          <p><b>JB · 19</b> Co-dependence → Sensitivity → Sacrifice. Feeling what others need without losing yourself. <b>· 33</b> Forgetting → Mindfulness → Revelation. Retreat, remember, tell the story.</p>
+          <p><b>Together.</b> The shadow pair (co-dependence and selfishness) is the warning: if you lean too hard, she over-gives; if she runs empty, you feel it first. The gift pair is the marriage at its best.</p>
+        </div>
+      </details>
+      <details>
+        <summary><div><span class="t">Chinese zodiac</span><span class="s">Metal Horse and Water Dog</span></div><span class="arrow">+</span></summary>
+        <div class="body"><p>Horse and Dog are one of the best matches in the cycle. She brings energy and freedom; you bring loyalty and ground. Both of you value honesty over comfort.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-profile">
+  <div class="inner">
+    <div class="sec">
+      <h2>How you two are wired</h2>
+      <p class="lede">The synthesis, in plain English.</p>
+      <div class="card">
+        <p style="margin:0 0 10px">She is the keel: Taurus core, Cancer Moon, Leo entrance, a founder's Life Path and the mother gate. She wants things real, lasting and shown rather than said; she leads rooms by presence; she feels and remembers everything; and she gives until the well runs dry.</p>
+        <p style="margin:0 0 10px">You are the sail: Aquarius mind, Taurus Moon, Cancer rising, a freedom-seeker's Life Path and the belonging gate. You rethink what works, you need calm to feel safe, and you present as the protector she needs.</p>
+        <p style="margin:0">The charts say built around each other. The work is one thing: let her hold while you move.</p>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>Love language tracker</h2>
+      <p class="lede">Taurus Venus and Cancer Moon lean touch, acts and quality time. Tap one each time she lights up and let the data decide.</p>
+      <div class="card">
+        <div class="ll" id="ll"></div>
+        <p class="ll-note" id="ll-note">No data yet. Run the experiment for two weeks.</p>
+        <button class="btn ghost" style="margin-top:10px; font-size:13px; padding:8px 12px" onclick="resetLL()">Reset counts</button>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>Do / don't</h2>
+      <div class="card">
+        <p style="margin:0 0 6px"><b>Do:</b> show it before you say it. Go to her when she goes quiet. Take her side first. Protect her quiet. Watch the well. Keep what works.</p>
+        <p style="margin:0"><b>Don't:</b> rethink the things that already work. Go into fairness mode mid-fight. Read her withdrawal as indifference. Let her give until empty. Rush her.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-texts">
+  <div class="inner">
+    <div class="sec">
+      <h2>What to text her</h2>
+      <p class="lede">Pick a lane, tap Another until one sounds like you, copy, send. Taurus Venus wants it shown; Leo rising wants it seen. Short, real, then do the thing.</p>
+      <div class="cats" id="cats"></div>
+      <div class="txtcard"><p id="txt"></p><div class="row"><button onclick="nextTxt()">Another</button><button class="primary" id="copybtn" onclick="copyTxt()">Copy</button></div></div>
+      <p class="note">Rules: one text, not three. Ask one question, not a list. If she goes quiet, wait; the next one is on her.</p>
+    </div>
+    <div class="sec">
+      <h2>Things she's told me</h2>
+      <p class="lede">Log details here the minute she mentions them. A Cancer Moon remembers everything. Quote her back and she knows you were there.</p>
+      <textarea class="notes" id="notes" placeholder="Her mom's name. The thing she mentioned wanting. The thing she did that nobody saw. The thing she said she wanted to try. Dates that matter."></textarea>
+      <p class="note" id="notesnote">Saved on this phone.</p>
+    </div>
+    <div class="sec">
+      <h2>Love language idea bank</h2>
+      <p class="lede">All five, built for her chart. Rotate them and log hits on the Her tab.</p>
+      <details open>
+        <summary><div><span class="t">Words</span><span class="s">Fewer, truer, then proof</span></div><span class="arrow">+</span></summary>
+        <div class="body"><ul class="ideas">
+          <li><b>Name what she built.</b> Life Path 1 and Expression 3: she founded the thing and hosts the room. Say it specifically.</li>
+          <li><b>See the quiet work.</b> Soul Urge 7 and the mother gate: the invisible caretaking is where her pride lives. Notice it out loud.</li>
+          <li><b>Short and done.</b> Taurus Venus distrusts speeches. One true sentence, then the action that backs it.</li>
+          <li><b>Leo rising in public.</b> Credit her in front of people. The entrance wants the spotlight even when the core is shy.</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary><div><span class="t">Time</span><span class="s">Home base, unrushed</span></div><span class="arrow">+</span></summary>
+        <div class="body"><ul class="ideas">
+          <li><b>Slow, sensory, at home.</b> Taurus and Cancer: a long meal, a couch, a garden. No clock.</li>
+          <li><b>Protect her cave.</b> 2nd line and Soul Urge 7. Alone time is fuel, not distance. Make it easy for her to take it.</li>
+          <li><b>Do the thing together, not just talk.</b> Taurus is physical: cook, build, walk, fix.</li>
+          <li><b>Let her lead the plan sometimes.</b> Life Path 1 wants the wheel; Leo rising wants to host.</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary><div><span class="t">Gifts</span><span class="s">Quality, comfort, lasting</span></div><span class="arrow">+</span></summary>
+        <div class="body"><ul class="ideas">
+          <li><b>One excellent thing.</b> Taurus Venus: texture, weight, quality. Never clutter.</li>
+          <li><b>Something for the home.</b> Cancer Moon and Jupiter in Cancer. The house is her heart.</li>
+          <li><b>Food, made with care.</b> Gate 27 feeds everyone; feed her back.</li>
+          <li><b>April 23 with Leo-rising production value.</b> She will say she doesn't need a fuss. The rising sign disagrees.</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary><div><span class="t">Acts</span><span class="s">Carry the load before she asks</span></div><span class="arrow">+</span></summary>
+        <div class="body"><ul class="ideas">
+          <li><b>Watch the well.</b> When she's giving to everyone, take something off her plate without announcing it.</li>
+          <li><b>Go to her when she withdraws.</b> Pisces Mars retreats. Presence, not interrogation.</li>
+          <li><b>Keep the things that work.</b> Aquarius wants to redesign; Taurus wants the ritual intact. Guard a few rituals.</li>
+          <li><b>Handle the logistics of her ideas.</b> She originates; you clear the path.</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary><div><span class="t">Touch</span><span class="s">Her first language</span></div><span class="arrow">+</span></summary>
+        <div class="body"><ul class="ideas">
+          <li><b>Taurus Venus is tactile.</b> Hand on the back, head on the shoulder, unhurried. This outranks words for her.</li>
+          <li><b>Comfort touch when she's in the shell.</b> Cancer Moon wants to be held before it wants to talk.</li>
+          <li><b>Steady, not performative.</b> Your Taurus Moon matches hers here: slow is the point.</li>
+          <li><b>Daily, not occasional.</b> Earth signs read consistency as love.</li>
+        </ul></div>
+      </details>
+    </div>
+    <div class="sec moon">
+      <h2>To the moon</h2>
+      <p class="lede">The moves that turn a good friend into a best friend for life.</p>
+      <div class="card"><div><h3>Let her be the keel</h3><p>Your Aquarius Sun squares her Taurus stellium. You rethink, she keeps. Stop redesigning the things that already work and that friction becomes the engine.</p></div></div>
+      <div class="card"><div><h3>Side first, fair second</h3><p>Your Saturn in Libra squares her Cancer Moon. Fairness mode mid-fight leaves her unheld. Take her side, then sort out what's fair.</p></div></div>
+      <div class="card"><div><h3>Go to her when she goes quiet</h3><p>Pisces Mars withdraws when hurt. Silence is the signal, not the verdict. Presence over interrogation.</p></div></div>
+      <div class="card"><div><h3>Show it before you say it</h3><p>Taurus Venus wants proof. The gesture, the chore done, the hand on the back. Then the sentence.</p></div></div>
+      <div class="card"><div><h3>Watch the well</h3><p>Gate 27 gives until empty and the co-dependence shadow means you'll feel it before she admits it. Refill her before she asks.</p></div></div>
+      <div class="card"><div><h3>Protect her cave</h3><p>Soul Urge 7, 2nd line. She needs quiet to come back as herself. Make the alone time easy and never score it.</p></div></div>
+      <div class="card"><div><h3>Own April 23</h3><p>Leo rising wants the spotlight even when Taurus says no fuss. Produce it properly every year.</p></div></div>
+      <div class="card"><div><h3>Be the 1 AM call</h3><p>You already are. The charts just explain why it works: her Moon on your rising, your Moon on her Sun. Keep answering.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-playbook">
+  <div class="inner">
+    <div class="sec">
+      <h2>The playbook</h2>
+      <p class="lede">Six moves. Check them off as you do them. Progress saves on this phone.</p>
+      <div class="progress"><i id="pbar"></i></div>
+      <p class="note" id="pnote">0 of 6</p>
+      <div id="steps"></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-burgers">
+  <div class="inner">
+    <div class="sec">
+      <h2>The adventure list</h2>
+      <p class="lede">Taurus and Cancer keep score in comfort and ritual. Rate each one after you do it together.</p>
+      <div id="burgers"></div>
+      <div class="add">
+        <input id="newb" placeholder="Add an adventure" aria-label="Add an adventure">
+        <button class="btn" onclick="addBurger()">Add</button>
+      </div>
+      <p class="note" style="margin-top:10px">Rule: she picks every other one. Keep the ones that work; those become rituals.</p>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-sources">
+  <div class="inner">
+    <div class="sec src">
+      <h2>How I got this</h2>
+      <p class="lede">What's solid, what's a hand calculation, and what to verify.</p>
+      <div class="card">
+        <p><b>Birth data.</b> Steph: April 23, 1990, 12:20 PM, Salisbury MD → 16:20 UT (EDT), 38.4°N, 75.6°W. JerBear: February 1, 1982, 4:13 PM, Opelousas LA → 22:13 UT (CST), 30.5°N, 92.1°W.</p>
+        <p><b>Suns.</b> From the dates: Steph ~3° Taurus, JB ~12° Aquarius. High confidence.</p>
+        <p><b>Moons.</b> Steph: counted forward from the Apr 24, 1990 new moon, so her Moon is ~1 day before new, in late Cancer (moderate; sign is confident, degree ±4°). JB: ~20° Taurus from earlier work (moderate).</p>
+        <p><b>Ascendants.</b> Hand sidereal-time calculations. Steph ~24° Leo, MC ~16° Taurus. JB ~24° Cancer. Both moderate; a 15-minute birth-time error moves each ~4°.</p>
+        <p><b>Other planets.</b> Steph: Mercury and Venus early Taurus, Mars late Pisces, Jupiter ~6° Cancer, Saturn ~25° Capricorn, Uranus ~9° Capricorn, Neptune ~14° Capricorn, Pluto ~16° Scorpio (high for the slow planets, moderate for Mercury/Venus/Mars). JB's as computed earlier.</p>
+        <p><b>Synastry.</b> Plain arithmetic on those degrees. Her Moon on his Ascendant (~4° orb), his Moon near her Sun/Venus (within ~5–17°; the Venus contact is the tighter one), Jupiter-Jupiter trine (~2°), Sun-Sun square (~9°, wide but real), his Saturn square her Moon (~8°). Orbs are generous on some of these; a proper chart will tighten them.</p>
+        <p><b>Numerology.</b> Birth-date arithmetic for both (Steph 1/5, JB 5/1, both Personal Year 5); Steph's name numbers from "Stephanie Danielle Postles" (Expression 3, Soul Urge 7, Personality 5). JB's name numbers not computed.</p>
+        <p><b>Human Design.</b> Steph: Sun 3° Taurus → Gate 27.6, design Sun 88° earlier → Gate 28.2, profile 6/2, Cross of the Unexpected. JB: Gate 19.6 / 1.2, profile 6/2, Cross of the Four Ways. The 19-27 channel is standard HD. Types not determined for either.</p>
+        <p><b>To raise confidence:</b> both charts through astro.com's synastry tool; mybodygraph.com for types.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<nav class="tabs" aria-label="Sections">
+  <button data-v="chart" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>Chart</button>
+  <button data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Us</button>
+  <button data-v="texts"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Texts</button>
+  <button data-v="playbook"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Playbook</button>
+  <button data-v="burgers"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-4 0 2-6z"/></svg>Adventures</button>
+  <button data-v="sources"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Sources</button>
+</nav>
+<script>
+const store = {
+  get(k, d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function show(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active', s.id==='v-'+v));
+  tabs.forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  window.scrollTo(0,0);
+  try{ history.replaceState(null,'','#'+v); }catch(e){}
+}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+const h=(location.hash||'').replace('#','');
+if(['chart','profile','texts','playbook','burgers','sources'].includes(h)) show(h);
+const glyphs=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const planets=[
+ {g:'☉',n:'Sun',lon:33,title:'Steph: Sun in Taurus',text:'Her core. Steady, sensual, loyal, built for the long game. Mercury and Venus are here too: one solid note. Wants things real, lasting, shown not told.'},
+ {g:'☽',n:'Moon',lon:118,title:'Steph: Moon in Cancer, on your Ascendant',text:'Her private self is home, closeness and belonging. It sits four degrees from your Cancer rising. She feels at home in how you move through the world.'},
+ {g:'AC',n:'Ascendant',lon:114,title:'Steph: Leo rising',text:'Presence, warmth, a light people turn toward. She leads rooms without trying. Underneath, Taurus and Cancer are quieter than the entrance suggests.'},
+ {g:'♀',n:'Venus',lon:15,title:'Steph: Venus in Taurus',text:'Loves through touch, food, comfort and steadiness. Wants proof, not speeches. Your Taurus Moon sits a few degrees away.'},
+ {g:'♂',n:'Mars',lon:350,title:'Steph: Mars in Pisces',text:'Drives through intuition and compassion. Fights by withdrawing, not attacking. When she goes quiet, go to her.'},
+ {g:'♃',n:'Jupiter',lon:96,title:'Steph: Jupiter in Cancer, near your Ascendant',text:'Luck through home and nurture, and it lands on your rising sign. Around her, you get bigger.'},
+ {g:'♄',n:'Saturn',lon:295,title:'Steph: Saturn in Capricorn',text:'Discipline, structure, the long build. Your Venus in Capricorn sits in range: you are the reliable one she can build on.'},
+ {g:'☉',n:'JB Sun',lon:312.5,title:'JerBear: Sun in Aquarius',text:'The original thinker who wants to fix the system. Squares her Taurus stellium: you rethink, she keeps. Let her be the keel.'},
+ {g:'☽',n:'JB Moon',lon:50,title:'JerBear: Moon in Taurus, on her Sun and Venus',text:'What makes you feel safe is who she is and how she loves. Your emotional needs and her core are made of the same material.'},
+ {g:'AC',n:'JB AC',lon:114,title:'JerBear: Cancer rising, North Node on it',text:'You present warm, protective, family-first, and your life is pointed toward home as growth. Her Moon and Jupiter both sit here.'},
+ {g:'♃',n:'JB Jup',lon:218,title:'JerBear: Jupiter in Scorpio, trine her Moon and Jupiter',text:'Luck through depth and loyalty, flowing easily to her Cancer Moon and Jupiter. The two of you grow each other.'},
+ {g:'♄',n:'JB Sat',lon:200,title:'JerBear: Saturn in Libra, square her Moon',text:'Fairness earned the hard way. In a fight it squares her Cancer Moon: fairness mode leaves her unheld. Side first, fair second.'}
+];
+const svg=document.getElementById('wheel'); const NS='http://www.w3.org/2000/svg';
+const cx=170, cy=170, R=160, Rin=118, Rp=138;
+const asc=114;
+function ang(lon){ return (180 + (lon-asc)) * Math.PI/180 * -1 + Math.PI; }
+function pt(r,lon){ const a=ang(lon); return [cx+r*Math.cos(a), cy-r*Math.sin(a)]; }
+function el(t,attrs,parent){ const e=document.createElementNS(NS,t); for(const k in attrs) e.setAttribute(k,attrs[k]); (parent||svg).appendChild(e); return e; }
+el('circle',{cx,cy,r:R,fill:'none',stroke:'#C9A3B0',"stroke-width":1});
+el('circle',{cx,cy,r:Rin,fill:'none',stroke:'#C9A3B0',"stroke-width":1,opacity:.6});
+el('circle',{cx,cy,r:60,fill:'none',stroke:'#C9A3B0',"stroke-width":1,opacity:.35});
+for(let i=0;i<12;i++){
+  const [x1,y1]=pt(Rin,i*30),[x2,y2]=pt(R,i*30);
+  el('line',{x1,y1,x2,y2,stroke:'#C9A3B0',"stroke-width":1,opacity:.7});
+  const [tx,ty]=pt((R+Rin)/2,i*30+15);
+  const t=el('text',{x:tx,y:ty+5,"text-anchor":'middle',class:'sign-label'}); t.style.fontSize='15px'; t.textContent=glyphs[i];
+}
+for(let d=0;d<360;d+=10){ const [x1,y1]=pt(Rin,d),[x2,y2]=pt(Rin-5,d); el('line',{x1,y1,x2,y2,stroke:'#C9A3B0',"stroke-width":1,opacity:.5}); }
+const [ax,ay]=pt(Rin,asc),[dx,dy]=pt(Rin,asc+180); el('line',{x1:ax,y1:ay,x2:dx,y2:dy,stroke:'#D9A441',"stroke-width":1.5,opacity:.8});
+const [mx,my]=pt(Rin,24),[ix,iy]=pt(Rin,204); el('line',{x1:mx,y1:my,x2:ix,y2:iy,stroke:'#D9A441',"stroke-width":1,opacity:.5,"stroke-dasharray":'3 3'});
+const sorted=[...planets].sort((a,b)=>a.lon-b.lon); let last=-99;
+sorted.forEach(p=>{ p.vis=p.lon; if(p.vis-last<7) p.vis=last+7; last=p.vis; });
+const readout=document.getElementById('readout');
+sorted.forEach(p=>{
+  const [x,y]=pt(Rp,p.vis); const [lx,ly]=pt(Rin,p.lon); const [lx2,ly2]=pt(Rp-11,p.vis);
+  el('line',{x1:lx,y1:ly,x2:lx2,y2:ly2,stroke:'#C9A3B0',"stroke-width":1,opacity:.6});
+  const g=el('g',{class:'planet',tabindex:0,role:'button','aria-label':p.title});
+  el('circle',{cx:x,cy:y,r:11,fill:'#6A4452',stroke:'#C9A3B0',"stroke-width":1},g);
+  const t=el('text',{x,y:y+4.5,"text-anchor":'middle'},g); t.textContent=p.g; if(p.g==='AC') t.style.fontSize='9px';
+  const sel=()=>{ document.querySelectorAll('.planet').forEach(q=>q.classList.remove('sel')); g.classList.add('sel');
+    readout.innerHTML=`<h3>${p.title}</h3><p>${p.text}</p>`; };
+  g.addEventListener('click',sel); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();sel();} });
+});
+const ct=el('text',{x:cx,y:cy-4,"text-anchor":'middle',class:'sign-label'}); ct.style.fontSize='13px'; ct.textContent='Steph · JB';
+const ct2=el('text',{x:cx,y:cy+12,"text-anchor":'middle',class:'sign-label'}); ct2.textContent='4·23 · 2·1';
+const LLS=['Words','Time','Gifts','Acts','Touch'];
+let ll=store.get('steph-ll',[0,0,0,0,0]);
+function renderLL(){
+  const box=document.getElementById('ll'); const max=Math.max(...ll);
+  box.innerHTML=LLS.map((n,i)=>`<button class="${max>0&&ll[i]===max?'hot':''}" onclick="bumpLL(${i})" aria-label="${n}: ${ll[i]}"><span class="n">${ll[i]}</span>${n}</button>`).join('');
+  const total=ll.reduce((a,b)=>a+b,0); const note=document.getElementById('ll-note');
+  if(!total) note.textContent='No data yet. Run the experiment for two weeks.';
+  else { const i=ll.indexOf(max); note.textContent=`${total} observations. Leading: ${LLS[i]} (${Math.round(max/total*100)}%). Keep running all five anyway; she notices.`; }
+}
+function bumpLL(i){ ll[i]++; store.set('steph-ll',ll); renderLL(); }
+function resetLL(){ ll=[0,0,0,0,0]; store.set('steph-ll',ll); renderLL(); }
+renderLL();
+const TXT={
+ 'Check in':[
+  'No agenda. Just checking on my wife.',
+  'Week out of 10? One number, I will handle the rest.',
+  'Thinking about you. That is the whole text.',
+  'What can I take off your plate today? Real answer.'
+ ],
+ 'Banter':[
+  'Found out you have Leo rising. Explains the entrance. Not elaborating.',
+  'Taurus Sun, Taurus Mercury, Taurus Venus. So when you dig in, it is three against one. Noted.',
+  'Our Human Design profiles are identical. We are literally the same person. Cannot be helped.',
+  'Reminder that April 23 is a federal holiday in my house. Which is also your house.'
+ ],
+ 'Show her':[
+  'Dinner is handled tonight. Phones off. No plan after.',
+  'Kids are covered Saturday. The whole day is yours. Disappear.',
+  'Fixed the thing you mentioned. You do not have to think about it anymore.',
+  'Booked it. You just have to show up and be seen.'
+ ],
+ 'Appreciate her':[
+  'You built Mission from nothing and you still make everyone in the room feel at home. I see all of it.',
+  'The quiet stuff you do for the kids that nobody claps for. I am clapping.',
+  'Told someone today that you are the most solid person I know. Standing by it.',
+  'You hold this whole house steady. I know it costs you. Thank you.'
+ ],
+ 'Go deeper':[
+  'What is something you want that you have not said out loud yet?',
+  'What is a ritual of ours you would never let me change?',
+  'When you go quiet, what do you actually want me to do?',
+  'What is the thing you are building this year that is just yours?',
+  'What did Salisbury give you that Austin people do not get?'
+ ],
+ 'Her birthday':[
+  'Blocking April 23 now. Leo rising treatment. Spotlight.',
+  'Birthday question: big table, small table, or just us? Wrong answers accepted.',
+  'Your birthday is a produced event this year. I am producing. Non-negotiable.'
+ ]
+};
+let cat=Object.keys(TXT)[0], lastIdx=-1;
+function renderCats(){ document.getElementById('cats').innerHTML=Object.keys(TXT).map(c=>`<button class="${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join(''); }
+function setCat(c){ cat=c; lastIdx=-1; renderCats(); nextTxt(); }
+function nextTxt(){ const pool=TXT[cat]; let i; do{ i=Math.floor(Math.random()*pool.length);}while(pool.length>1&&i===lastIdx); lastIdx=i; document.getElementById('txt').textContent=pool[i]; document.getElementById('copybtn').textContent='Copy'; }
+async function copyTxt(){ const t=document.getElementById('txt').textContent; const b=document.getElementById('copybtn'); try{ await navigator.clipboard.writeText(t); b.textContent='Copied'; }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); b.textContent='Copied';}catch(_){ b.textContent='Long-press to copy'; } document.body.removeChild(ta);} setTimeout(()=>b.textContent='Copy',1500); }
+renderCats(); nextTxt();
+const notes=document.getElementById('notes'); notes.value=store.get('steph-notes','');
+let nt; notes.addEventListener('input',()=>{ clearTimeout(nt); nt=setTimeout(()=>{ store.set('steph-notes',notes.value); document.getElementById('notesnote').textContent='Saved on this phone.'; },400); document.getElementById('notesnote').textContent='Saving…'; });
+const STEPS=[
+ {t:'Guard three rituals for 90 days',p:'Pick three things that already work. Do not redesign them.',w:'Aquarius Sun square Taurus stellium. The keel needs to stay the keel.'},
+ {t:'Side first in the next fight',p:'Take her side before you sort out what is fair. Then be fair.',w:'Saturn in Libra square her Cancer Moon.'},
+ {t:'Go to her the next time she goes quiet',p:'No questions. Just presence.',w:'Pisces Mars withdraws; Cancer Moon wants to be held first.'},
+ {t:'Refill the well once a week',p:'Take something off her plate without announcing it.',w:'Gate 27 gives until empty; Gate 19 feels it first.'},
+ {t:'Run all five love languages on purpose',p:'Small doses of each. Log which one lands on the Us tab.',w:'Taurus Venus leans touch and acts, but verify.'},
+ {t:'Give her a covered solo day a month',p:'Kids, logistics, everything handled. She disappears, she comes back.',w:'Soul Urge 7, 2nd line, 6/2 roof time.'}
+];
+let done=store.get('steph-steps',[]);
+function renderSteps(){
+  const box=document.getElementById('steps');
+  box.innerHTML=STEPS.map((s,i)=>`<div class="step ${done.includes(i)?'done':''}">
+    <button class="chk" onclick="toggleStep(${i})" aria-pressed="${done.includes(i)}" aria-label="Mark step ${i+1} done"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></button>
+    <div class="txt"><h3>${s.t}</h3><p>${s.p}</p><div class="why">${s.w}</div></div></div>`).join('');
+  document.getElementById('pbar').style.width=(done.length/STEPS.length*100)+'%';
+  document.getElementById('pnote').textContent=`${done.length} of ${STEPS.length}`+(done.length===STEPS.length?' — application approved.':'');
+}
+function toggleStep(i){ done=done.includes(i)?done.filter(x=>x!==i):[...done,i]; store.set('steph-steps',done); renderSteps(); }
+renderSteps();
+const DEFAULT_B=[
+ {n:'Cook a slow dinner together, phones off',s:'Taurus Venus, Cancer Moon'},
+ {n:'A night with no plan at home',s:'Both Moons want unrushed'},
+ {n:'Build or fix something in the house',s:'Taurus does, Cancer nests'},
+ {n:'A dressed-up night out where she is seen',s:'Leo rising'},
+ {n:'A solo day for her, fully covered by you',s:'Soul Urge 7, 2nd line'},
+ {n:'A trip somewhere new, booked by you',s:'Both in a 5 year'},
+ {n:'April 23, produced properly',s:'Leo rising treatment'}
+];
+let burgers=store.get('steph-burgers', DEFAULT_B.map(b=>({...b,r:0})));
+function renderBurgers(){
+  const box=document.getElementById('burgers');
+  const list=[...burgers].map((b,i)=>({...b,i})).sort((a,b)=>b.r-a.r);
+  box.innerHTML=list.map((b,k)=>`<div class="burger">
+    <div class="rank">${b.r?k+1:'·'}</div>
+    <div class="name"><b>${b.n}</b><span>${b.s||''}</span></div>
+    <div class="stars" role="group" aria-label="Rate ${b.n}">${[1,2,3,4,5].map(s=>`<button class="${b.r>=s?'on':''}" onclick="rate(${b.i},${s})" aria-label="${s} stars">★</button>`).join('')}</div>
+  </div>`).join('');
+}
+function rate(i,s){ burgers[i].r = burgers[i].r===s?0:s; store.set('steph-burgers',burgers); renderBurgers(); }
+function addBurger(){ const inp=document.getElementById('newb'); const v=inp.value.trim(); if(!v) return; burgers.push({n:v,s:'Her idea',r:0}); inp.value=''; store.set('steph-burgers',burgers); renderBurgers(); }
+document.getElementById('newb').addEventListener('keydown',e=>{ if(e.key==='Enter') addBurger(); });
+renderBurgers();
+</script>
+</body>
+</html>
