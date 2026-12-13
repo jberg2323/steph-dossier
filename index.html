@@ -1,525 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Steph and JerBear</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Steph">
-<meta name="theme-color" content="#3B1F2B">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Us"><meta name="theme-color" content="#3B1F2B">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" type="image/png" href="icon.png"><link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --forest:#3B1F2B; --moss:#A8324E; --mint:#F8F1F2; --paper:#FDFAFA; --gold:#D9A441; --ink:#2A1620;
-  --bg:var(--mint); --card:var(--paper); --fg:var(--ink); --muted:#7A6570; --line:#E8D8DC; --accent:var(--moss); --accent-ink:#fff; --hero:var(--forest); --hero-fg:#F8EEF1; --chip:#F3E6E8;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-  --bg:#1A0F14; --card:#24161C; --fg:#F1E6EA; --muted:#B39AA5; --line:#3E2A33; --accent:#E8A5B4; --accent-ink:#1A0F14; --hero:#120A0E; --hero-fg:#F1E6EA; --chip:#30202A; color-scheme:dark;
-}}
-:root[data-theme="dark"]{ --bg:#1A0F14; --card:#24161C; --fg:#F1E6EA; --muted:#B39AA5; --line:#3E2A33; --accent:#E8A5B4; --accent-ink:#1A0F14; --hero:#120A0E; --hero-fg:#F1E6EA; --chip:#30202A; color-scheme:dark; }
-html{scroll-padding-top:env(safe-area-inset-top,0px); height:100%}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0; background:var(--bg); color:var(--fg); font-family:"DM Sans",-apple-system,"Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; height:100%; -webkit-tap-highlight-color:transparent}
-h1,h2,h3,.serif{font-family:"Fraunces","Iowan Old Style",Georgia,serif; font-weight:400; letter-spacing:-0.01em; margin:0}
-img,svg{max-width:100%}
-button{font:inherit; color:inherit}
-.view{display:none; padding:0 18px 110px}
-.view.active{display:block}
-.inner{max-width:560px; margin:0 auto}
-.hero{background:var(--hero); color:var(--hero-fg); margin:0 -18px; padding:calc(22px + env(safe-area-inset-top,0px)) 18px 26px}
-.hero .inner{display:flex; flex-direction:column; gap:10px}
-.hero h1{font-size:40px; line-height:1; font-variation-settings:"opsz" 144; }
-.hero h1 em{font-style:italic; font-weight:300}
-.hero p.sub{margin:0; color:#E3CBD3; font-size:14px}
-.wheel-wrap{position:relative; width:100%; max-width:340px; margin:8px auto 0}
-.wheel-wrap svg{width:100%; height:auto; display:block}
-.planet{cursor:pointer}
-.planet circle{transition:r .15s}
-.planet.sel circle{stroke:var(--gold); stroke-width:3}
-.planet text{font-family:"Fraunces",Georgia,serif; font-size:13px; fill:#F8EEF1; pointer-events:none}
-.sign-label{font-family:"Fraunces",Georgia,serif; font-size:10px; fill:#C9A3B0}
-.readout{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:12px 14px; min-height:84px}
-.readout h3{font-size:18px; color:var(--gold)}
-.readout p{margin:4px 0 0; font-size:14px; color:#EBD8DE}
-.readout .hint{color:#C9A3B0; font-size:13px}
-.sec{margin-top:26px}
-.sec h2{font-size:28px; line-height:1.1; margin-bottom:6px}
-.lede{color:var(--muted); margin:0 0 14px; font-size:15px}
-.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin-bottom:10px}
-.facts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
-.fact{background:var(--chip); border-radius:12px; padding:10px 12px}
-.fact b{display:block; font-family:"Fraunces",Georgia,serif; font-weight:500; font-size:20px; line-height:1.1}
-.fact span{font-size:12px; color:var(--muted)}
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:14px 2px; gap:10px}
-summary::-webkit-details-marker{display:none}
-summary .t{font-family:"Fraunces",Georgia,serif; font-size:20px}
-summary .s{font-size:13px; color:var(--muted); display:block}
-summary .arrow{width:28px; height:28px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; flex:none; transition:transform .2s}
-details[open] summary .arrow{transform:rotate(45deg); background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
-details .body{padding:0 2px 16px; font-size:15px}
-details .body p{margin:0 0 10px}
-.conf{display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; background:var(--chip); color:var(--muted); margin-left:6px; vertical-align:middle}
-.tag{display:inline-block; font-size:13px; padding:4px 10px; border-radius:999px; background:var(--chip); margin:0 6px 6px 0}
-.ll{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:8px}
-.ll button{background:var(--chip); border:1px solid transparent; border-radius:12px; padding:10px 4px; font-size:12px; line-height:1.15; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:64px}
-.ll button .n{font-family:"Fraunces",Georgia,serif; font-size:22px; font-weight:500; line-height:1}
-.ll button.hot{background:var(--accent); color:var(--accent-ink)}
-.ll-note{font-size:13px; color:var(--muted); margin-top:8px}
-.step{display:flex; gap:12px; align-items:flex-start; padding:14px 2px; border-top:1px solid var(--line)}
-.step:last-child{border-bottom:1px solid var(--line)}
-.chk{flex:none; width:30px; height:30px; border-radius:50%; border:2px solid var(--accent); background:transparent; display:grid; place-items:center; margin-top:2px}
-.chk svg{opacity:0; transition:opacity .15s}
-.step.done .chk{background:var(--accent)}
-.step.done .chk svg{opacity:1}
-.step.done .txt h3{text-decoration:line-through; text-decoration-color:var(--muted); opacity:.7}
-.step .txt h3{font-size:19px; margin-bottom:3px}
-.step .txt p{margin:0; font-size:14px; color:var(--muted)}
-.step .why{font-size:13px; margin-top:6px; color:var(--fg); background:var(--chip); border-radius:10px; padding:8px 10px}
-.progress{height:8px; background:var(--chip); border-radius:99px; overflow:hidden; margin:10px 0 6px}
-.progress i{display:block; height:100%; width:0; background:var(--accent); transition:width .3s}
-.burger{display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line)}
-.burger:last-child{border-bottom:1px solid var(--line)}
-.burger .rank{font-family:"Fraunces",Georgia,serif; font-size:24px; width:30px; color:var(--muted); text-align:center}
-.burger .name{flex:1}
-.burger .name b{display:block; font-weight:600}
-.burger .name span{font-size:13px; color:var(--muted)}
-.stars{display:flex; gap:3px}
-.stars button{width:30px; height:34px; border:0; background:none; padding:0; font-size:20px; color:var(--line)}
-.stars button.on{color:var(--gold)}
-.add{display:flex; gap:8px; margin-top:12px}
-.add input{flex:1; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:12px; padding:12px 14px; font:inherit; font-size:16px}
-.btn{border:0; background:var(--accent); color:var(--accent-ink); border-radius:12px; padding:12px 16px; font-weight:600}
-.btn.ghost{background:var(--chip); color:var(--fg)}
-.note{font-size:13px; color:var(--muted)}
-.cats{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 12px}
-.cats button{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:8px 13px; font-size:14px}
-.cats button.on{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
-.txtcard{background:var(--hero); color:var(--hero-fg); border-radius:16px; padding:18px 18px 14px; margin-bottom:10px}
-.txtcard p{font-family:"Fraunces",Georgia,serif; font-size:21px; line-height:1.3; margin:0 0 14px; min-height:84px}
-.txtcard .row{display:flex; gap:8px}
-.txtcard .row button{flex:1; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:var(--hero-fg); border-radius:12px; padding:11px; font-weight:600}
-.txtcard .row button.primary{background:var(--gold); color:#1c1a12; border-color:var(--gold)}
-.ideas{margin:0; padding:0; list-style:none}
-.ideas li{padding:10px 0; border-top:1px solid var(--line); font-size:15px}
-.ideas li:first-child{border-top:0}
-.ideas li b{font-weight:600}
-.moon{counter-reset:m}
-.moon .card{display:flex; gap:12px}
-.moon .card::before{counter-increment:m; content:counter(m); font-family:"Fraunces",Georgia,serif; font-size:30px; line-height:1; color:var(--gold); flex:none; width:30px}
-.moon .card h3{font-size:19px; margin-bottom:4px}
-.moon .card p{margin:0; font-size:14px; color:var(--muted)}
-textarea.notes{width:100%; min-height:120px; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:12px; padding:12px 14px; font:inherit; font-size:16px; resize:vertical}
-.src p{margin:0 0 10px; font-size:14px}
-.src b{font-weight:600}
-nav.tabs{position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); display:flex; justify-content:space-around; padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px)); z-index:20}
-nav.tabs button{flex:1; border:0; background:none; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; font-size:10.5px; color:var(--muted); border-radius:12px; min-width:0}
-nav.tabs button svg{width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
-nav.tabs button.on{color:var(--accent)}
-nav.tabs button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-.topbar{position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top,0px); background:var(--hero); z-index:30}
-@media (prefers-reduced-motion:reduce){*{transition:none !important}}
-</style>
-</head>
-<body>
-<div class="topbar"></div>
-<section class="view active" id="v-chart">
-  <div class="hero"><div class="inner">
-    <h1>Steph &amp; JerBear <em>Dossier</em></h1>
-    <p class="sub">Stephanie Danielle Postles · Apr 23, 1990, 12:20 PM, Salisbury MD · with JerBear, Feb 1, 1982</p>
-    <div class="wheel-wrap"><svg id="wheel" viewBox="0 0 340 340" role="img" aria-label="Natal chart wheel, tap a planet"></svg></div>
-    <div class="readout" id="readout"><h3>Tap a planet</h3><p class="hint">Her planets and yours on one wheel. Start with her Moon, then your Moon.</p></div>
-  </div></div>
-  <div class="inner">
-    <div class="sec">
-      <h2>At a glance</h2>
-      <div class="facts">
-        <div class="fact"><b>Taurus</b><span>Steph's Sun · 3° (Mercury, Venus too)</span></div>
-        <div class="fact"><b>Aquarius</b><span>JB's Sun · 12°</span></div>
-        <div class="fact"><b>Cancer</b><span>Steph's Moon · ~28°, on JB's rising</span></div>
-        <div class="fact"><b>Taurus</b><span>JB's Moon · ~20°, on Steph's Sun/Venus</span></div>
-        <div class="fact"><b>Leo / Cancer</b><span>Rising signs, hers / his</span></div>
-        <div class="fact"><b>1 / 5</b><span>Life Paths, hers / his · both in Year 5</span></div>
-        <div class="fact"><b>6/2 · 6/2</b><span>Same Human Design profile</span></div>
-        <div class="fact"><b>Horse · Dog</b><span>Metal Horse · Water Dog</span></div>
-      </div>
-    </div>
-    <div class="sec">
-      <h2>The systems</h2>
-      <p class="lede">Open each one. The parts that disagree are as useful as the parts that rhyme.</p>
-      <details open>
-        <summary><div><span class="t">Astrology</span><span class="s">The keel and the sail</span></div><span class="arrow">+</span></summary>
-        <div class="body">
-          <p><b>Steph: Taurus Sun, Mercury and Venus; Cancer Moon; Leo rising.</b> Solid, sensual, loyal core; a nurturing, feel-everything private self; a bright, warm entrance that leads rooms without trying. Mars in Pisces: fights by withdrawing. Jupiter in Cancer: luck through home.</p>
-          <p><b>JerBear: Aquarius Sun; Taurus Moon; Cancer rising with the North Node on it.</b> Original thinker who wants to fix the system; needs calm and comfort to feel safe; comes across warm, protective and family-first. Venus in Capricorn, Mars in Libra, Jupiter in Scorpio.</p>
-          <p><b>The overlay.</b> Her Moon and Jupiter sit on your Ascendant. Your Moon sits on her Sun and Venus. Your Jupiters trine across water. Your Venus lands on her Saturn-Uranus. The one real square: your Aquarius Sun against her Taurus stellium. You rethink; she keeps. Let her be the keel.</p>
-        </div>
-      </details>
-      <details>
-        <summary><div><span class="t">Numerology</span><span class="s">1 and 5, mirrored</span></div><span class="arrow">+</span></summary>
-        <div class="body">
-          <span class="tag">Steph: Life Path 1 · Birthday 5</span><span class="tag">JB: Life Path 5 · Birthday 1</span><span class="tag">Both: Personal Year 5</span>
-          <p style="margin-top:8px"><b>Mirror image.</b> Her Life Path is your Birthday number and vice versa: each carries the other's main number as a hidden talent. 1 and 5 are both independent and forward-moving; neither wants to be managed. Relationship number 6: home and family.</p>
-          <p><b>Steph's name:</b> Expression 3 (the voice, the host), Soul Urge 7 (a seeker who needs quiet and depth under the warmth), Personality 5 (freedom and energy first).</p>
-          <p><b>Same Personal Year.</b> You're both in a 5 year of change and new chapters, at the same time.</p>
-        </div>
-      </details>
-      <details>
-        <summary><div><span class="t">Human Design</span><span class="s">Same profile, one shared channel</span></div><span class="arrow">+</span></summary>
-        <div class="body">
-          <span class="tag">Both 6/2</span><span class="tag">Steph: Gates 27 / 28</span><span class="tag">JB: Gates 19 / 33</span>
-          <p style="margin-top:8px"><b>Both 6/2.</b> Role Model and Hermit. Same life arc (trial and error, then the roof, then the example), same need for solitude between bursts of being seen. You both go on the roof at the same ages.</p>
-          <p><b>Gates 19 and 27 complete a channel across you.</b> Your need to belong and her instinct to nourish form one circuit. The closest Human Design gets to saying built to run on each other.</p>
-          <p><b>Crosses.</b> Hers: the Unexpected. Yours: the Four Ways. Types not determined; verify at mybodygraph.com.</p>
-        </div>
-      </details>
-      <details>
-        <summary><div><span class="t">Gene Keys</span><span class="s">Two halves of one channel</span></div><span class="arrow">+</span></summary>
-        <div class="body">
-          <p><b>Steph · 27</b> Selfishness → Altruism → Selflessness. Caring without emptying the well. <b>· 28</b> Purposelessness → Totality → Immortality. All in on what matters.</p>
-          <p><b>JB · 19</b> Co-dependence → Sensitivity → Sacrifice. Feeling what others need without losing yourself. <b>· 33</b> Forgetting → Mindfulness → Revelation. Retreat, remember, tell the story.</p>
-          <p><b>Together.</b> The shadow pair (co-dependence and selfishness) is the warning: if you lean too hard, she over-gives; if she runs empty, you feel it first. The gift pair is the marriage at its best.</p>
-        </div>
-      </details>
-      <details>
-        <summary><div><span class="t">Chinese zodiac</span><span class="s">Metal Horse and Water Dog</span></div><span class="arrow">+</span></summary>
-        <div class="body"><p>Horse and Dog are one of the best matches in the cycle. She brings energy and freedom; you bring loyalty and ground. Both of you value honesty over comfort.</p></div>
-      </details>
-    </div>
-  </div>
-</section>
-<section class="view" id="v-profile">
-  <div class="inner">
-    <div class="sec">
-      <h2>How you two are wired</h2>
-      <p class="lede">The synthesis, in plain English.</p>
-      <div class="card">
-        <p style="margin:0 0 10px">She is the keel: Taurus core, Cancer Moon, Leo entrance, a founder's Life Path and the mother gate. She wants things real, lasting and shown rather than said; she leads rooms by presence; she feels and remembers everything; and she gives until the well runs dry.</p>
-        <p style="margin:0 0 10px">You are the sail: Aquarius mind, Taurus Moon, Cancer rising, a freedom-seeker's Life Path and the belonging gate. You rethink what works, you need calm to feel safe, and you present as the protector she needs.</p>
-        <p style="margin:0">The charts say built around each other. The work is one thing: let her hold while you move.</p>
-      </div>
-    </div>
-    <div class="sec">
-      <h2>Love language tracker</h2>
-      <p class="lede">Taurus Venus and Cancer Moon lean touch, acts and quality time. Tap one each time she lights up and let the data decide.</p>
-      <div class="card">
-        <div class="ll" id="ll"></div>
-        <p class="ll-note" id="ll-note">No data yet. Run the experiment for two weeks.</p>
-        <button class="btn ghost" style="margin-top:10px; font-size:13px; padding:8px 12px" onclick="resetLL()">Reset counts</button>
-      </div>
-    </div>
-    <div class="sec">
-      <h2>Do / don't</h2>
-      <div class="card">
-        <p style="margin:0 0 6px"><b>Do:</b> show it before you say it. Go to her when she goes quiet. Take her side first. Protect her quiet. Watch the well. Keep what works.</p>
-        <p style="margin:0"><b>Don't:</b> rethink the things that already work. Go into fairness mode mid-fight. Read her withdrawal as indifference. Let her give until empty. Rush her.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="view" id="v-texts">
-  <div class="inner">
-    <div class="sec">
-      <h2>What to text her</h2>
-      <p class="lede">Pick a lane, tap Another until one sounds like you, copy, send. Taurus Venus wants it shown; Leo rising wants it seen. Short, real, then do the thing.</p>
-      <div class="cats" id="cats"></div>
-      <div class="txtcard"><p id="txt"></p><div class="row"><button onclick="nextTxt()">Another</button><button class="primary" id="copybtn" onclick="copyTxt()">Copy</button></div></div>
-      <p class="note">Rules: one text, not three. Ask one question, not a list. If she goes quiet, wait; the next one is on her.</p>
-    </div>
-    <div class="sec">
-      <h2>Things she's told me</h2>
-      <p class="lede">Log details here the minute she mentions them. A Cancer Moon remembers everything. Quote her back and she knows you were there.</p>
-      <textarea class="notes" id="notes" placeholder="Her mom's name. The thing she mentioned wanting. The thing she did that nobody saw. The thing she said she wanted to try. Dates that matter."></textarea>
-      <p class="note" id="notesnote">Saved on this phone.</p>
-    </div>
-    <div class="sec">
-      <h2>Love language idea bank</h2>
-      <p class="lede">All five, built for her chart. Rotate them and log hits on the Her tab.</p>
-      <details open>
-        <summary><div><span class="t">Words</span><span class="s">Fewer, truer, then proof</span></div><span class="arrow">+</span></summary>
-        <div class="body"><ul class="ideas">
-          <li><b>Name what she built.</b> Life Path 1 and Expression 3: she founded the thing and hosts the room. Say it specifically.</li>
-          <li><b>See the quiet work.</b> Soul Urge 7 and the mother gate: the invisible caretaking is where her pride lives. Notice it out loud.</li>
-          <li><b>Short and done.</b> Taurus Venus distrusts speeches. One true sentence, then the action that backs it.</li>
-          <li><b>Leo rising in public.</b> Credit her in front of people. The entrance wants the spotlight even when the core is shy.</li>
-        </ul></div>
-      </details>
-      <details>
-        <summary><div><span class="t">Time</span><span class="s">Home base, unrushed</span></div><span class="arrow">+</span></summary>
-        <div class="body"><ul class="ideas">
-          <li><b>Slow, sensory, at home.</b> Taurus and Cancer: a long meal, a couch, a garden. No clock.</li>
-          <li><b>Protect her cave.</b> 2nd line and Soul Urge 7. Alone time is fuel, not distance. Make it easy for her to take it.</li>
-          <li><b>Do the thing together, not just talk.</b> Taurus is physical: cook, build, walk, fix.</li>
-          <li><b>Let her lead the plan sometimes.</b> Life Path 1 wants the wheel; Leo rising wants to host.</li>
-        </ul></div>
-      </details>
-      <details>
-        <summary><div><span class="t">Gifts</span><span class="s">Quality, comfort, lasting</span></div><span class="arrow">+</span></summary>
-        <div class="body"><ul class="ideas">
-          <li><b>One excellent thing.</b> Taurus Venus: texture, weight, quality. Never clutter.</li>
-          <li><b>Something for the home.</b> Cancer Moon and Jupiter in Cancer. The house is her heart.</li>
-          <li><b>Food, made with care.</b> Gate 27 feeds everyone; feed her back.</li>
-          <li><b>April 23 with Leo-rising production value.</b> She will say she doesn't need a fuss. The rising sign disagrees.</li>
-        </ul></div>
-      </details>
-      <details>
-        <summary><div><span class="t">Acts</span><span class="s">Carry the load before she asks</span></div><span class="arrow">+</span></summary>
-        <div class="body"><ul class="ideas">
-          <li><b>Watch the well.</b> When she's giving to everyone, take something off her plate without announcing it.</li>
-          <li><b>Go to her when she withdraws.</b> Pisces Mars retreats. Presence, not interrogation.</li>
-          <li><b>Keep the things that work.</b> Aquarius wants to redesign; Taurus wants the ritual intact. Guard a few rituals.</li>
-          <li><b>Handle the logistics of her ideas.</b> She originates; you clear the path.</li>
-        </ul></div>
-      </details>
-      <details>
-        <summary><div><span class="t">Touch</span><span class="s">Her first language</span></div><span class="arrow">+</span></summary>
-        <div class="body"><ul class="ideas">
-          <li><b>Taurus Venus is tactile.</b> Hand on the back, head on the shoulder, unhurried. This outranks words for her.</li>
-          <li><b>Comfort touch when she's in the shell.</b> Cancer Moon wants to be held before it wants to talk.</li>
-          <li><b>Steady, not performative.</b> Your Taurus Moon matches hers here: slow is the point.</li>
-          <li><b>Daily, not occasional.</b> Earth signs read consistency as love.</li>
-        </ul></div>
-      </details>
-    </div>
-    <div class="sec moon">
-      <h2>To the moon</h2>
-      <p class="lede">The moves that turn a good friend into a best friend for life.</p>
-      <div class="card"><div><h3>Let her be the keel</h3><p>Your Aquarius Sun squares her Taurus stellium. You rethink, she keeps. Stop redesigning the things that already work and that friction becomes the engine.</p></div></div>
-      <div class="card"><div><h3>Side first, fair second</h3><p>Your Saturn in Libra squares her Cancer Moon. Fairness mode mid-fight leaves her unheld. Take her side, then sort out what's fair.</p></div></div>
-      <div class="card"><div><h3>Go to her when she goes quiet</h3><p>Pisces Mars withdraws when hurt. Silence is the signal, not the verdict. Presence over interrogation.</p></div></div>
-      <div class="card"><div><h3>Show it before you say it</h3><p>Taurus Venus wants proof. The gesture, the chore done, the hand on the back. Then the sentence.</p></div></div>
-      <div class="card"><div><h3>Watch the well</h3><p>Gate 27 gives until empty and the co-dependence shadow means you'll feel it before she admits it. Refill her before she asks.</p></div></div>
-      <div class="card"><div><h3>Protect her cave</h3><p>Soul Urge 7, 2nd line. She needs quiet to come back as herself. Make the alone time easy and never score it.</p></div></div>
-      <div class="card"><div><h3>Own April 23</h3><p>Leo rising wants the spotlight even when Taurus says no fuss. Produce it properly every year.</p></div></div>
-      <div class="card"><div><h3>Be the 1 AM call</h3><p>You already are. The charts just explain why it works: her Moon on your rising, your Moon on her Sun. Keep answering.</p></div></div>
-    </div>
-  </div>
-</section>
-<section class="view" id="v-playbook">
-  <div class="inner">
-    <div class="sec">
-      <h2>The playbook</h2>
-      <p class="lede">Six moves. Check them off as you do them. Progress saves on this phone.</p>
-      <div class="progress"><i id="pbar"></i></div>
-      <p class="note" id="pnote">0 of 6</p>
-      <div id="steps"></div>
-    </div>
-  </div>
-</section>
-<section class="view" id="v-burgers">
-  <div class="inner">
-    <div class="sec">
-      <h2>The adventure list</h2>
-      <p class="lede">Taurus and Cancer keep score in comfort and ritual. Rate each one after you do it together.</p>
-      <div id="burgers"></div>
-      <div class="add">
-        <input id="newb" placeholder="Add an adventure" aria-label="Add an adventure">
-        <button class="btn" onclick="addBurger()">Add</button>
-      </div>
-      <p class="note" style="margin-top:10px">Rule: she picks every other one. Keep the ones that work; those become rituals.</p>
-    </div>
-  </div>
-</section>
-<section class="view" id="v-sources">
-  <div class="inner">
-    <div class="sec src">
-      <h2>How I got this</h2>
-      <p class="lede">What's solid, what's a hand calculation, and what to verify.</p>
-      <div class="card">
-        <p><b>Birth data.</b> Steph: April 23, 1990, 12:20 PM, Salisbury MD → 16:20 UT (EDT), 38.4°N, 75.6°W. JerBear: February 1, 1982, 4:13 PM, Opelousas LA → 22:13 UT (CST), 30.5°N, 92.1°W.</p>
-        <p><b>Suns.</b> From the dates: Steph ~3° Taurus, JB ~12° Aquarius. High confidence.</p>
-        <p><b>Moons.</b> Steph: counted forward from the Apr 24, 1990 new moon, so her Moon is ~1 day before new, in late Cancer (moderate; sign is confident, degree ±4°). JB: ~20° Taurus from earlier work (moderate).</p>
-        <p><b>Ascendants.</b> Hand sidereal-time calculations. Steph ~24° Leo, MC ~16° Taurus. JB ~24° Cancer. Both moderate; a 15-minute birth-time error moves each ~4°.</p>
-        <p><b>Other planets.</b> Steph: Mercury and Venus early Taurus, Mars late Pisces, Jupiter ~6° Cancer, Saturn ~25° Capricorn, Uranus ~9° Capricorn, Neptune ~14° Capricorn, Pluto ~16° Scorpio (high for the slow planets, moderate for Mercury/Venus/Mars). JB's as computed earlier.</p>
-        <p><b>Synastry.</b> Plain arithmetic on those degrees. Her Moon on his Ascendant (~4° orb), his Moon near her Sun/Venus (within ~5–17°; the Venus contact is the tighter one), Jupiter-Jupiter trine (~2°), Sun-Sun square (~9°, wide but real), his Saturn square her Moon (~8°). Orbs are generous on some of these; a proper chart will tighten them.</p>
-        <p><b>Numerology.</b> Birth-date arithmetic for both (Steph 1/5, JB 5/1, both Personal Year 5); Steph's name numbers from "Stephanie Danielle Postles" (Expression 3, Soul Urge 7, Personality 5). JB's name numbers not computed.</p>
-        <p><b>Human Design.</b> Steph: Sun 3° Taurus → Gate 27.6, design Sun 88° earlier → Gate 28.2, profile 6/2, Cross of the Unexpected. JB: Gate 19.6 / 1.2, profile 6/2, Cross of the Four Ways. The 19-27 channel is standard HD. Types not determined for either.</p>
-        <p><b>To raise confidence:</b> both charts through astro.com's synastry tool; mybodygraph.com for types.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<nav class="tabs" aria-label="Sections">
-  <button data-v="chart" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>Chart</button>
-  <button data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Us</button>
-  <button data-v="texts"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Texts</button>
-  <button data-v="playbook"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Playbook</button>
-  <button data-v="burgers"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 6-4 0 2-6z"/></svg>Adventures</button>
-  <button data-v="sources"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Sources</button>
+:root{--hero:#3B1F2B;--acc:#A8324E;--gold:#D9A441;--bg:#F8F1F2;--card:#FFFCFB;--fg:#2A1620;--muted:#7A6570;--line:#E8D8DC;--chip:#F3E6E8;--hero-fg:#F8EEF1;--his:#2E6E8E;--hers:#C2576A;--acc-ink:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1A0F14;--card:#24161C;--fg:#F1E6EA;--muted:#B39AA5;--line:#3E2A33;--chip:#30202A;--acc:#E8A5B4;--acc-ink:#1A0F14;--hero:#120A0E;color-scheme:dark}}
+*{box-sizing:border-box}html{height:100%}body{margin:0;background:var(--bg);color:var(--fg);font-family:"DM Sans",-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-top:env(safe-area-inset-top)}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
+.view{display:none;padding:0 18px 110px}.view.active{display:block}.inner{max-width:560px;margin:0 auto}
+.hero{background:var(--hero);color:var(--hero-fg);margin:0 -18px;padding:22px 18px 24px}.hero h1{font-size:34px;line-height:1.05}.hero h1 em{font-style:italic;font-weight:300}.hero .sub{color:#E3CBD3;font-size:13px;margin:8px 0 0}
+.wheel{max-width:330px;margin:10px auto 0}.wheel svg{width:100%;height:auto;display:block}
+.readout{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;min-height:80px;margin-top:8px}.readout h3{font-size:17px;color:var(--gold)}.readout p{margin:4px 0 0;font-size:14px;color:#E3CBD3}
+h2{font-size:26px;line-height:1.1;margin:26px 0 6px}.lede{color:var(--muted);margin:0 0 12px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}.card h3{font-size:18px;color:var(--acc);margin-bottom:4px}.card p{margin:0 0 6px;font-size:15px}.card .spec{font-size:13px;color:var(--muted)}
+details.mech{margin-top:4px}details.mech summary{font-size:12px;color:var(--muted);cursor:pointer;list-style:none}details.mech summary::before{content:"▸ "}details.mech[open] summary::before{content:"▾ "}details.mech p{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.glance{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.fact{background:var(--chip);border-radius:12px;padding:10px 12px}.fact b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:19px;line-height:1.1}.fact span{font-size:12px;color:var(--muted)}
+.who{display:flex;gap:8px;margin:12px 0}.who button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px;font:inherit;color:inherit;font-weight:600}.who button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.tool h3{font-size:20px;margin-bottom:4px}.tool p{margin:0 0 8px;font-size:14.5px}
+.btn{border:0;background:var(--acc);color:var(--acc-ink);border-radius:12px;padding:12px 16px;font:inherit;font-weight:600}.btn.ghost{background:var(--chip);color:var(--fg)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.q{font-family:"Fraunces",Georgia,serif;font-size:20px;line-height:1.3;margin:8px 0 12px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.step:last-child{border-bottom:1px solid var(--line)}.chk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--acc);background:none;display:grid;place-items:center}.step.done .chk{background:var(--acc)}.step.done .chk::after{content:"✓";color:var(--acc-ink);font-weight:700}.step .t{font-size:15px}.step.done .t{opacity:.6;text-decoration:line-through}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:12px;font:inherit;font-size:16px}
+.note{font-size:13px;color:var(--muted)}.terms li{margin-bottom:8px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}nav.tabs button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0}nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav.tabs button.on{color:var(--acc)}
+.timer{font-family:"Fraunces",Georgia,serif;font-size:40px;text-align:center;margin:6px 0}
+</style></head><body>
+<section class="view active" id="v-us"><div class="hero"><div class="inner">
+<h1>Steph &amp; JerBear <em>Dossier</em></h1><p class="sub">Two charts, one wheel. Rose is Steph, blue is JerBear. Tap a planet.</p>
+<div class="wheel"><svg id="wheel" viewBox="0 0 340 340"></svg></div>
+<div class="readout" id="readout"><h3>Start with her North Node</h3><p>It sits on his Sun to a fifth of a degree. Everything else follows from there.</p></div>
+</div></div><div class="inner">
+<h2>What it adds up to</h2><p>She is the mountain and the chosen leader: a steady Taurus core meant for public life, a fast Aries heart, a Leo entrance, a Pisces way of loving, a Projector who sees and a founder&#x27;s Life Path. He is the vine and the provider: an Aquarius mind that lives in partnership, a Taurus heart tied to his work, a Cancer face, a Capricorn way of loving, a Generator who responds and a freedom-seeker&#x27;s Life Path.</p><p>Her direction points at him to a fifth of a degree. Her commitment sits on his heart. She reaches the deepest part of him and can say what he feels. You share six gates and two circuits you only have together. You carry the same key in the same line. And each of your Chinese charts names the other as the spouse.</p><p>The friction is real and specific: she knows now and he knows later; she pushes and he wants air; she takes in his weather and thinks it is hers; she talks concrete and he thinks abstract. Every one of those has a rule in this reading. Use them.</p>
+<h2>What I'm signing up for</h2><ul class="terms"><li>When you say you just know, I believe you. I&#x27;ll ask for the first hit.</li><li>I&#x27;ll ride my wave before I answer, and I&#x27;ll tell you that&#x27;s what I&#x27;m doing.</li><li>When the house feels heavy, we ask whose feeling it is before we act on it.</li><li>I protect your rest before you need it. Projectors crash next to me if I don&#x27;t.</li><li>I ask for the specific thing. You tell me the time, not the philosophy.</li><li>The cave is sacred for both of us. Nobody keeps score.</li><li>I say your ideas matter, out loud, often. It is in my dreaming anyway.</li><li>April 23 gets the Leo treatment. Every year. Spotlight.</li></ul>
+</div></section>
+<section class="view" id="v-her"><div class="inner"><h2 style="margin-top:22px">Steph</h2><p class="lede">April 23, 1990 · 12:20 PM · Salisbury, Maryland</p><div class="glance"><div class="fact"><b>Taurus</b><span>core self</span></div><div class="fact"><b>Aries</b><span>emotional self</span></div><div class="fact"><b>Leo</b><span>first impression</span></div><div class="fact"><b>Pisces</b><span>how she loves</span></div><div class="fact"><b>Projector · 2/4</b><span>Human Design</span></div><div class="fact"><b>Splenic</b><span>how she decides</span></div><div class="fact"><b>1 · 4 · 6</b><span>Life Path · Expression · Soul Urge</span></div><div class="fact"><b>Yang Earth</b><span>Chinese day master</span></div></div><h2>Astrology</h2><p class="lede">Each planet is a part of you; the sign is the style; the part of the sky is the area of life.</p><div class="card"><h3>Her core self: Taurus</h3><p>The Sun is the engine of a person, the thing they are here to become. Steph&#x27;s is in Taurus, and it sits in the part of the sky that governs career and public life. Translation: she is steady, sensual, loyal and built for the long game, and she is meant to be seen doing it. She wants things real and lasting. She does not rush, fake, or forget. Her legacy is public, not private.</p><details class="mech"><summary>The mechanics</summary><p>Sun 3° Taurus, 10th house.</p></details></div><div class="card"><h3>Her emotional self: Aries</h3><p>The Moon is who someone is at 2 AM: what they need to feel safe, how feelings move through them. Steph&#x27;s Moon is in Aries, the fastest, hottest sign. She feels things instantly and fully, says it, and moves on. Quick to anger, quick to forgive. When she is upset she needs to do something, not sit in a long talk. Her independence is an emotional need, not a preference. Underneath the steady Taurus exterior there is a fighter.</p><details class="mech"><summary>The mechanics</summary><p>Moon 12° Aries, 9th house.</p></details></div><div class="card"><h3>Her first impression: Leo</h3><p>The rising sign is the face a person shows the world before anyone knows them. Steph&#x27;s is Leo: warmth, presence, a light people turn toward. She leads rooms without trying. People meet the host first and the mountain second.</p><details class="mech"><summary>The mechanics</summary><p>Ascendant 4° Leo.</p></details></div><div class="card"><h3>How she loves: Pisces</h3><p>Venus is how a person gives and receives love. Steph&#x27;s is in Pisces, the most tender and romantic placement there is, in the part of her chart about deep bonds and merging. She loves by dissolving the line between two people: intuition, devotion, being understood without words. She wants to be swept, not managed. Her drive (Mars) is in Pisces too, so she pursues what she wants by feel and by compassion, and when she is hurt she withdraws rather than attacks.</p><details class="mech"><summary>The mechanics</summary><p>Venus 18° Pisces and Mars 2° Pisces, both 8th house.</p></details></div><div class="card"><h3>How she thinks: slow and sure</h3><p>Mercury is the mind and the voice. Hers is in Taurus and was moving backward at her birth, which in practice means she thinks thoroughly, decides slowly, and says less than she knows. When she finally says it, it is settled.</p><details class="mech"><summary>The mechanics</summary><p>Mercury 17° Taurus retrograde, 10th house.</p></details></div><div class="card"><h3>Her luck and her lessons</h3><p>Jupiter, the planet of luck and growth, is in Cancer in the quietest part of her chart: good fortune comes through home, family and the inner life, often invisibly. Saturn, Uranus and Neptune are all in Capricorn, the sign of structure, in the part of the chart about daily work and health. Her generation rebuilds institutions; she personally does it through discipline in the everyday.</p><details class="mech"><summary>The mechanics</summary><p>Jupiter 6° Cancer 12th; Saturn 25°, Uranus 9°, Neptune 14° Capricorn, all 6th.</p></details></div><div class="card"><h3>Her direction</h3><p>The North Node is the direction a life is pulling toward, the growth edge. Steph&#x27;s is in Aquarius, in the part of the chart about partnership. Her growth is through a committed partner, and toward a wider circle, ideas and community rather than only the private nest. Keep that one in mind; it matters later.</p><details class="mech"><summary>The mechanics</summary><p>North Node 13° Aquarius, 7th house.</p></details></div><h2>Human Design</h2><p class="lede">Type is how your energy works. Authority is how you are built to decide. Profile is how you move through life.</p><div class="card"><h3>Her type: Projector</h3><p>Human Design sorts people into five energy types. Projectors are about one in five. They do not carry a steady motor of their own; their gift is seeing: how people and systems actually work, where the energy should go. Projectors run on recognition and invitation. When someone sees them and asks, they are brilliant. When they push unasked, they burn out and get bitter. Steph needs to be invited into things and recognized for what she sees. She cannot grind like a Generator and should not try.</p><details class="mech"><summary>The mechanics</summary><p>Sacral open; no motor connected to the Throat; Throat, G, Spleen and Root defined.</p></details></div><div class="card"><h3>How she decides: the first hit</h3><p>Her inner authority is splenic: the body&#x27;s instant knowing. It speaks once, quietly, in the first second, and it does not repeat. If she has a flash of yes or no, that was the answer. The mistake is overriding it with thinking. The practical rule for both of you: when Steph says she just knows, she does. Ask what the first hit was.</p><details class="mech"><summary>The mechanics</summary><p>Spleen defined, Solar Plexus and Sacral open.</p></details></div><div class="card"><h3>Her profile: 2/4, the Hermit and the Networker</h3><p>The first number is how she sees herself: a natural who does her best work alone and does not know how she does it. The second is how the world sees her: someone whose life moves through people, friendships and the circle she has built. She needs real alone time to recharge and real relationships to get anywhere. Both. Not one or the other.</p><details class="mech"><summary>The mechanics</summary><p>Personality Sun line 2, Design Sun line 4.</p></details></div><div class="card"><h3>Her channels: the elected leader, the witness, the fighter</h3><p>Three circuits are fully wired in her. The Alpha (31-7) is leadership by consent: people choose her to lead; she is built to be out front once asked. The Prodigal (33-13) is the keeper of stories: she retreats, witnesses, remembers and returns with the lesson. Struggle (28-38) is the stubborn fighter for a life that means something; she will not settle for a comfortable life that is empty.</p><details class="mech"><summary>The mechanics</summary><p>Channels 31-7, 33-13, 28-38.</p></details></div><div class="card"><h3>Where she is open</h3><p>An open center is a place where a person takes in and amplifies the energy around them. Steph&#x27;s emotional center, willpower center, gut-energy center and both mental centers are open. In plain terms: she feels other people&#x27;s moods as if they were hers, she can over-promise when she is around strong-willed people, she can borrow a Generator&#x27;s energy and overwork, and she is wise about other people&#x27;s minds precisely because her own is not fixed. The question that saves her: is this mine?</p><details class="mech"><summary>The mechanics</summary><p>Open: Solar Plexus, Heart, Sacral, Head, Ajna.</p></details></div><div class="card"><h3>Her life theme</h3><p>Her incarnation cross is the Cross of the Unexpected: the nourisher who has learned to take care of herself, the one who lives all the way in, the dreamer who anticipates what is coming, and the leader who is chosen. Her purpose arrives through things she could not have planned.</p><details class="mech"><summary>The mechanics</summary><p>Right Angle Cross of the Unexpected (27/28 | 41/31).</p></details></div><h2>Gene Keys</h2><p class="lede">Each key runs shadow → gift → siddhi. You grow the shadow into the gift.</p><div class="card"><h3>Life&#x27;s Work · 27</h3><p class="spec">Selfishness → <b>Altruism</b> → Selflessness</p><p>What she is here to do: take care of people without emptying herself. The shadow is giving from scarcity or hoarding; the gift is nourishment that costs nothing because it is who she is.</p></div><div class="card"><h3>Evolution · 28</h3><p class="spec">Purposelessness → <b>Totality</b> → Immortality</p><p>What she grows through: refusing a small life. She learns by going all in, including into fear.</p></div><div class="card"><h3>Radiance · 41</h3><p class="spec">Fantasy → <b>Anticipation</b> → Emanation</p><p>What makes her glow: a sense of what is coming before it arrives. Daydream is the shadow; anticipation is the gift.</p></div><div class="card"><h3>Purpose · 31</h3><p class="spec">Arrogance → <b>Leadership</b> → Humility</p><p>What her life is for: leading by influence, not force. Chosen by people, not self-appointed.</p></div><div class="card"><h3>Attraction · 54</h3><p class="spec">Greed → <b>Aspiration</b> → Ascension</p><p>What she draws toward her: ambition. The people she is pulled to are climbers. The gift is aspiring for everyone, not just herself.</p></div><div class="card"><h3>IQ · 22</h3><p class="spec">Dishonour → <b>Graciousness</b> → Grace</p><p>How her mind handles feeling (her teenage years): with grace, and with a sensitivity to being disrespected.</p></div><div class="card"><h3>EQ · 55</h3><p class="spec">Victimisation → <b>Freedom</b> → Freedom</p><p>Her emotional defenses (ages 7 to 14): the story of being trapped versus the choice to be free. The gift and the highest state are the same word.</p></div><div class="card"><h3>SQ · 61</h3><p class="spec">Psychosis → <b>Inspiration</b> → Sanctity</p><p>Her earliest wiring (birth to 7): a mind that needs the mystery, that gets inspired from the inside. Note this one; her husband carries it too.</p></div><div class="card"><h3>Core · 11</h3><p class="spec">Obscurity → <b>Idealism</b> → Light</p><p>Her deepest wound and potential: the fear her ideas will not matter, and the light when she lets them.</p></div><div class="card"><h3>Culture · 15</h3><p class="spec">Dullness → <b>Magnetism</b> → Florescence</p><p>How she shows up in a community: as the one people are drawn to, when she lets her rhythm be her own.</p></div><div class="card"><h3>Pearl · 52</h3><p class="spec">Stress → <b>Restraint</b> → Stillness</p><p>How her work pays her back: through restraint. Prosperity comes when she stops forcing.</p></div><h2>Numbers</h2><div class="card"><h3>Life Path 1</h3><p>Her whole birth date reduced to one number: the road she walks. One is the originator and founder. Independent, pioneering, meant to lead her own life and build her own thing.</p></div><div class="card"><h3>Birthday 5</h3><p>The day of the month: a specific talent. Five is freedom and variety. Under the founder, an explorer.</p></div><div class="card"><h3>Expression 4</h3><p>Every letter of her full name: her natural talents. Four is the builder: structure, loyalty, making things real and lasting. The founder who can actually build it.</p></div><div class="card"><h3>Soul Urge 6</h3><p>The vowels of her name: what she wants underneath. Six is home, family, responsibility and beauty. This is the quiet center of her.</p></div><div class="card"><h3>Personality 7</h3><p>The consonants: how she comes across. Seven is the seeker, private and discerning. People sense there is more under the surface.</p></div><div class="card"><h3>Personal Year 1</h3><p>Her birth month and day plus the current year, running birthday to birthday. From April 2026 she is in a 1 year: the first year of a fresh nine-year cycle. Beginnings. Plant it now.</p></div><h2>Chinese astrology</h2><div class="card"><h3>Yang Earth, the mountain</h3><p>Chinese astrology (BaZi, the Four Pillars) reads a person from four pairs of elements: year, month, day and hour. The one that matters most is the day stem, called the Day Master, because it is you. Steph&#x27;s is Yang Earth: the mountain. Reliable, protective, slow to move, carries everyone, and very hard to push.</p></div><div class="card"><h3>Three Horses</h3><p>Her year, day and hour all carry the Horse, which in this system is Fire. Fire feeds Earth. She is a mountain warmed from inside by a lot of fire: passion, movement, drive under the steadiness.</p></div><div class="card"><h3>Two Metals</h3><p>Her year and month stems are Yang Metal. Earth produces Metal, so Metal is what she creates: talent, voice, output. Two of the same star means her creative expression is a defining feature, not a side note.</p></div><div class="card"><h3>Popular zodiac</h3><p>By the everyday calendar she is a Metal Horse: free-spirited, strong-willed, loyal once she chooses.</p></div></div></section>
+<section class="view" id="v-him"><div class="inner"><h2 style="margin-top:22px">JerBear</h2><p class="lede">February 1, 1982 · 4:13 PM · Opelousas, Louisiana</p><div class="glance"><div class="fact"><b>Aquarius</b><span>core self</span></div><div class="fact"><b>Taurus</b><span>emotional self</span></div><div class="fact"><b>Cancer</b><span>first impression</span></div><div class="fact"><b>Capricorn</b><span>how he loves</span></div><div class="fact"><b>Generator · 6/2</b><span>Human Design</span></div><div class="fact"><b>Emotional</b><span>how he decides</span></div><div class="fact"><b>5 · 1</b><span>Life Path · Birthday</span></div><div class="fact"><b>Yin Wood</b><span>Chinese day master</span></div></div><h2>Astrology</h2><p class="lede">Each planet is a part of you; the sign is the style; the part of the sky is the area of life.</p><div class="card"><h3>His core self: Aquarius, in partnership</h3><p>JerBear&#x27;s Sun is in Aquarius: the original thinker who sees the whole system and wants to improve it, independent, idealistic, allergic to being told how to be. And it sits in the part of the sky that governs partnership. His mind (Mercury) and how he loves (Venus) are there too. Translation: he finds himself through the other person. He is not built to be a lone wolf, however much Aquarius pretends otherwise. His identity, his thinking and his heart all live in the space between him and his partner.</p><details class="mech"><summary>The mechanics</summary><p>Sun 13° Aquarius, Mercury 11° Aquarius Rx, Venus 25° Capricorn Rx, all 7th house.</p></details></div><div class="card"><h3>His emotional self: Taurus</h3><p>His Moon is in Taurus, in the part of the chart about career and public standing. He needs calm, comfort and routine to feel safe. He processes slowly and holds steady under pressure. And his emotional life is tied to his work and reputation: when his standing in the world is solid, he is; when it wobbles, so does he.</p><details class="mech"><summary>The mechanics</summary><p>Moon 17° Taurus, 10th house.</p></details></div><div class="card"><h3>His first impression: Cancer</h3><p>He comes across warm, protective and family-first, a little guarded until he trusts. His North Node, the direction his life is pulling, sits right on that rising sign: his growth edge is home, care and belonging, and it is written on his face.</p><details class="mech"><summary>The mechanics</summary><p>Ascendant 24° Cancer; North Node 22° Cancer.</p></details></div><div class="card"><h3>How he loves: Capricorn</h3><p>Venus in Capricorn loves by being reliable, loyal and useful. Slow to commit, committed for life. He shows love by handling things and showing up, and he feels loved when someone builds with him. It was moving backward at his birth, which usually means a person loves more deeply than they can easily show, and had to learn to let love in.</p><details class="mech"><summary>The mechanics</summary><p>Venus 25° Capricorn retrograde, 7th house.</p></details></div><div class="card"><h3>His drive, luck and lessons: all at home</h3><p>Mars (drive), Jupiter (luck), Saturn (discipline) and Pluto (transformation) are all in the part of his chart that governs home and family. Four planets. His ambition, his good fortune, his hardest lessons and his deepest changes all happen inside the house, through family. Mars and Saturn in Libra: he fights fair, hates conflict, and learned responsibility through relationships. Jupiter in Scorpio: luck through depth and loyalty.</p><details class="mech"><summary>The mechanics</summary><p>Mars 17° Libra, Saturn 22° Libra Rx, Pluto 27° Libra Rx, Jupiter 10° Scorpio, all 4th house.</p></details></div><h2>Human Design</h2><p class="lede">Type is how your energy works. Authority is how you are built to decide. Profile is how you move through life.</p><div class="card"><h3>His type: Generator</h3><p>Generators are the life force of the world, about 37 percent of people, with a steady, powerful energy built for work they love. The catch is where it goes. A Generator&#x27;s strategy is to respond, not initiate: wait for life to bring something, then listen for the gut&#x27;s yes or no. Yes to the right things and he is tireless and satisfied. Yes to the wrong things, or pushing into what nobody asked for, and he ends up frustrated. Frustration is his signal that he said yes to something his gut did not.</p><details class="mech"><summary>The mechanics</summary><p>Sacral defined (channels 2-14, 10-34, 34-57); no motor to the Throat.</p></details></div><div class="card"><h3>How he decides: the wave</h3><p>His inner authority is emotional. His feelings move in waves, and there is no truth in the high or the low, only in the whole ride. He is not built to decide in the moment. The rule: sleep on it. Twenty-four hours, sometimes more. If it still feels right after the wave has passed, it is right. Pressure to answer now gets a bad answer.</p><details class="mech"><summary>The mechanics</summary><p>Solar Plexus defined (channel 40-37).</p></details></div><div class="card"><h3>His profile: 6/2, the Role Model and the Hermit</h3><p>The first number is how he sees himself: the person who lived the first thirty years by trial and error, then climbed onto the roof to watch and learn, and after fifty comes down as the example. At 44 he is on the roof: observing, refining, less interested in the chaos. The second number is how the world sees him: a natural who works best alone and gets called out of hiding by people who see his gift.</p><details class="mech"><summary>The mechanics</summary><p>Personality Sun line 6, Design Sun line 2.</p></details></div><div class="card"><h3>His channels: self-powered and tribal</h3><p>Five circuits are fully wired in him. Four of them form a cluster that Human Design calls Integration: the Beat (2-14), Exploration (10-34), Perfected Form (10-57) and Power (34-57). Together they mean a person who survives by following his own convictions and intuition, who has resources and direction, and whose strength is the quiet kind. The fifth, Community (40-37), is the provider&#x27;s channel: the bargain of family, the one who works so the tribe eats. That is the stepfather of four kids.</p><details class="mech"><summary>The mechanics</summary><p>Channels 2-14, 10-34, 10-57, 34-57, 40-37. Defined: G, Heart, Sacral, Spleen, Solar Plexus.</p></details></div><div class="card"><h3>Where he is open</h3><p>His throat, his root (pressure center) and both mental centers are open. In plain terms: he does not always have the words until someone draws them out; he feels other people&#x27;s urgency and can get rushed; and his mind is wide open, which makes him wise about everyone&#x27;s thinking and prone to taking on thoughts that are not his. Around a decisive person he can be hurried into a decision before his wave has finished.</p><details class="mech"><summary>The mechanics</summary><p>Open: Throat, Root, Head, Ajna.</p></details></div><div class="card"><h3>His life theme</h3><p>His incarnation cross is the Cross of Refinement: the sensitive one who needs to belong, the witness who retreats and returns with the story, the fresh creative spark, and the one who knows which way to go. A life about refining what already exists until it is right.</p><details class="mech"><summary>The mechanics</summary><p>Left Angle Cross of Refinement (19/33 | 1/2).</p></details></div><h2>Gene Keys</h2><p class="lede">Each key runs shadow → gift → siddhi. You grow the shadow into the gift.</p><div class="card"><h3>Life&#x27;s Work · 19</h3><p class="spec">Co-dependence → <b>Sensitivity</b> → Sacrifice</p><p>What he is here to do: feel what others need without losing himself in it. The shadow is needing to be needed; the gift is sensitivity that serves.</p></div><div class="card"><h3>Evolution · 33</h3><p class="spec">Forgetting → <b>Mindfulness</b> → Revelation</p><p>What he grows through: retreat, remember, tell the story. He is a witness.</p></div><div class="card"><h3>Radiance · 1</h3><p class="spec">Entropy → <b>Freshness</b> → Beauty</p><p>What makes him glow: originality. When he is stale he is miserable; when he is fresh he is beautiful.</p></div><div class="card"><h3>Purpose · 2</h3><p class="spec">Dislocation → <b>Orientation</b> → Unity</p><p>What his life is for: knowing which way to go, and helping others know. The compass.</p></div><div class="card"><h3>Attraction · 37</h3><p class="spec">Weakness → <b>Equality</b> → Tenderness</p><p>What he draws toward him: family, the tribe, the bargain of belonging. His relationships are built on tenderness and fairness.</p></div><div class="card"><h3>IQ · 61</h3><p class="spec">Psychosis → <b>Inspiration</b> → Sanctity</p><p>How his mind handles feeling: through inspiration, the inner mystery. This is the same key and line as Steph&#x27;s deepest wiring.</p></div><div class="card"><h3>EQ · 57</h3><p class="spec">Unease → <b>Intuition</b> → Clarity</p><p>His emotional defenses: intuition. He knows in the body before the mind catches up; the shadow is low-grade dread.</p></div><div class="card"><h3>SQ · 10</h3><p class="spec">Self-obsession → <b>Naturalness</b> → Being</p><p>His earliest wiring: just being himself. The shadow is self-focus; the gift is naturalness.</p></div><div class="card"><h3>Core · 40</h3><p class="spec">Exhaustion → <b>Resolve</b> → Divine Will</p><p>His deepest wound and potential: working himself to exhaustion for others versus resolve that knows when to rest.</p></div><div class="card"><h3>Culture · 32</h3><p class="spec">Failure → <b>Preservation</b> → Veneration</p><p>How he shows up in community: as the one who preserves what matters. The shadow is fear of failing the people who count on him.</p></div><div class="card"><h3>Pearl · 44</h3><p class="spec">Interference → <b>Teamwork</b> → Synarchy</p><p>How his work pays him: through the right people. His prosperity is a team.</p></div><h2>Numbers</h2><div class="card"><h3>Life Path 5</h3><p>Five is the freedom seeker: variety, movement, new ideas, learns by trying everything. Cages are the enemy.</p></div><div class="card"><h3>Birthday 1</h3><p>Under the explorer, a leader. Notice: her Life Path is his Birthday, and his Life Path is her Birthday. Each carries the other&#x27;s main number as a hidden talent.</p></div><div class="card"><h3>Personal Year 4</h3><p>From February 2026 he is in a 4 year: foundations, structure, the slow build. Not a glamorous year; a necessary one.</p></div><div class="card"><h3>Name numbers</h3><p>His full legal name is needed for Expression, Soul Urge and Personality. With just &quot;Jeremy Bergeron&quot; they come out 7, 33 and 1, but a middle name changes them. Left open on purpose.</p></div><h2>Chinese astrology</h2><div class="card"><h3>Yin Wood, the vine</h3><p>His Day Master is Yin Wood: the vine, the grass, the flowering plant. Flexible, adaptable, climbs toward the light, bends without breaking, relentlessly alive. Yin Wood needs something to grow on, and grows tallest when it has it.</p></div><div class="card"><h3>Two Metals pressing on him</h3><p>His year and month stems are Yin Metal. Metal cuts Wood, and in this system Metal is his authority-and-pressure star, twice. He thrives under responsibility and pressure, takes on more than most, and can be hard on himself. The warrior under the gentle vine.</p></div><div class="card"><h3>A note on his animal</h3><p>Chinese astrology proper starts the year in early February, not on New Year&#x27;s Day. He was born three days before that line, so the everyday calendar calls him a Water Dog and the formal system calls him a Metal Rooster. Both are true depending on which calendar you hold. Loyal and protective either way.</p></div><div class="card"><h3>Rooted</h3><p>His day branch is Rabbit, which is Wood: the vine is rooted in its own element. Strong, self-sustaining, not easily uprooted.</p></div></div></section>
+<section class="view" id="v-together"><div class="inner"><h2 style="margin-top:22px">Together</h2><p class="lede">Two charts laid on top of each other. This is where it gets good.</p><h2>The overlay</h2><div class="card"><h3>Her direction points straight at him</h3><p>The North Node is the direction a life is pulling toward. Hers sits on his Sun, his core self, to within a fifth of a degree. That is as exact as these things get. In plain terms: who he is, is where she is going. Being with him is not a detour from her growth; it is the road.</p><details class="mech"><summary>The mechanics</summary><p>Steph North Node 12.9° Aquarius conjunct JB Sun 12.7° Aquarius, orb 0.2°.</p></details></div><div class="card"><h3>She is the commitment his heart was built for</h3><p>Saturn is structure, time and commitment. Her Saturn sits exactly on his Venus, how he loves, and also on the point in his chart that represents the partner. Astrologers call Saturn-Venus the glue aspect: it is why couples stay. It can also feel heavy, like love with rules. The gift is a bond that does not evaporate when it is hard. The work is making sure the structure has warmth in it.</p><details class="mech"><summary>The mechanics</summary><p>Steph Saturn 25.2° Capricorn conjunct JB Venus 25.0° Capricorn (0.2°) and opposite JB Ascendant 24.3° Cancer, i.e. on his Descendant (0.9°).</p></details></div><div class="card"><h3>She reaches the deepest part of him</h3><p>Pluto is depth, power and transformation. Her Pluto sits exactly opposite his Moon, his emotional core. This is the most intense contact in the whole overlay. She touches something in him nothing else does; being with her has changed him at the root. The shadow side: this is where power struggles live, if they live anywhere. When one of you feels controlled or consumed, this is the wire that is humming. Name it and it loses its grip.</p><details class="mech"><summary>The mechanics</summary><p>Steph Pluto 16.8° Scorpio opposite JB Moon 17.0° Taurus, orb 0.2°.</p></details></div><div class="card"><h3>She says what he feels</h3><p>Her Mercury, her voice, sits on his Moon. She can put his feelings into words before he can. This is a rare and useful thing: when he is stuck inside something, she can usually name it. He needs to let her.</p><details class="mech"><summary>The mechanics</summary><p>Steph Mercury 17.5° Taurus conjunct JB Moon 17.0° Taurus, orb 0.6°.</p></details></div><div class="card"><h3>Her feelings and his mind get along</h3><p>Her Moon makes an easy angle to his Sun and Mercury: her emotional self and his identity and thinking are naturally in harmony. Her Venus makes the same easy angle to his Moon: the way she loves soothes the way he feels. These are the quiet, everyday aspects that make living together easy on an ordinary Tuesday.</p><details class="mech"><summary>The mechanics</summary><p>Steph Moon sextile JB Sun (0.8°) and Mercury (0.9°); Steph Venus sextile JB Moon (1.4°).</p></details></div><div class="card"><h3>She lives in his public life</h3><p>Her Moon sits near the top of his chart, the point that represents his career and reputation, and her Sun and Mercury fall in that same part of his chart. In plain terms: she is emotionally invested in his standing in the world, and she belongs in his work. His core self and mind, meanwhile, fall in her partnership zone. He is her partner; she is his public. That is not a metaphor; it is the layout.</p><details class="mech"><summary>The mechanics</summary><p>Steph Moon conjunct JB Midheaven (2.1°); Steph Sun and Mercury in JB&#x27;s 10th house; JB Sun and Mercury in Steph&#x27;s 7th house.</p></details></div><div class="card"><h3>You grow each other</h3><p>Her Jupiter and his Jupiter make an easy angle across two water signs: luck and expansion flow between you. Her Uranus is in exact harmony with his Jupiter: she brings the unexpected that turns out to be a gift.</p><details class="mech"><summary>The mechanics</summary><p>Steph Jupiter trine JB Jupiter (3.8°); Steph Uranus sextile JB Jupiter (0.0°).</p></details></div><h2>Where it rubs</h2><p class="lede">Real, specific, each one with a fix.</p><div class="card"><h3>Flare-ups</h3><p>Her drive (Mars) sits at a hard angle to his need for freedom (Uranus). When she pushes, he can suddenly want out of the room. These are quick, electric and over fast if nobody digs in.</p><details class="mech"><summary>The mechanics</summary><p>Steph Mars square JB Uranus, 2.0°.</p></details></div><div class="card"><h3>Fog around his action</h3><p>Her Neptune, the dreamer, sits at a hard angle to his Mars, his drive. Her ideals can blur his sense of what to actually do. The fix is concrete: ask her for the specific thing, not the vision.</p><details class="mech"><summary>The mechanics</summary><p>Steph Neptune square JB Mars, 2.6°.</p></details></div><div class="card"><h3>Different rulebooks</h3><p>Her Saturn and his Saturn are at a hard angle: you have different instincts about duty, limits and what responsible looks like. Neither is wrong. Write the rules down together instead of assuming.</p><details class="mech"><summary>The mechanics</summary><p>Steph Saturn square JB Saturn, 3.0°.</p></details></div><div class="card"><h3>Concrete versus abstract</h3><p>She thinks in Taurus: specific, practical, settled. He thinks in Aquarius: big-picture, theoretical, revisable. When she asks what time and he answers with a philosophy, that is this. Translate for each other.</p><details class="mech"><summary>The mechanics</summary><p>Steph Mercury square JB Sun, 4.8°; Steph Pluto square JB Sun, 4.0°.</p></details></div><h2>Human Design, together</h2><div class="card"><h3>Projector and Generator</h3><p>This is the textbook pairing. She sees; he does. He carries the steady energy and his gut knows what to say yes to; she sees where it should go and whether it is working. The deal that makes it work: he does not push her to keep up with his energy, and she does not push him into things his gut did not say yes to. She needs to be invited and recognized. He needs to respond. When she says what she sees and he responds from the gut, you are unstoppable.</p></div><div class="card"><h3>The decision rule: she knows now, he knows later</h3><p>This is the single most useful thing in this whole reading. Her authority is splenic: the answer arrives in the first second and does not repeat. His is emotional: the answer arrives after the wave has passed, usually the next day. So: she says her first hit, out loud, immediately. He says, honestly, &quot;let me ride it.&quot; You revisit in twenty-four hours. If her hit and his settled feeling agree, go. If they do not, that is real information, not a fight. Never make him decide in the moment. Never make her second-guess her first hit.</p></div><div class="card"><h3>Whose feeling is this?</h3><p>Her emotional center is open. His is defined, with waves. That means she takes in his emotional weather and amplifies it, and can mistake it for her own. When she suddenly feels low or anxious at home, the first question is: is this mine, or is this his wave? Half the time it is his. Knowing that is a superpower. His side of it: his wave is his to ride; he does not get to make it hers.</p></div><div class="card"><h3>Her energy next to his</h3><p>Her gut-energy center is open; his is defined. Projectors next to Generators borrow energy and feel invincible, and then crash. She will work at his pace and not notice until she is flat. The fix: she gets rest she did not earn in his eyes, on purpose, before she needs it. He protects it.</p></div><div class="card"><h3>His words next to hers</h3><p>His throat is open; hers is defined. He finds his words with her. She can draw out what he actually thinks when he does not know it himself. She should ask; he should let her. And her root is defined while his is open: her drive puts pressure on him. She can rush him without meaning to. Slow down the ask.</p></div><div class="card"><h3>The two circuits you only have together</h3><p>Human Design looks for channels where one of you holds one end and the other holds the other. You have two. Preservation (her 27, his 50): the nurturer and the keeper of values, together forming a household&#x27;s immune system; the family is safe because of the two of you combined. Transformation (her 54, his 32): the drive to rise and the wisdom to keep what matters while rising; ambition with roots. Neither of you has these alone. Together you do.</p><details class="mech"><summary>The mechanics</summary><p>Electromagnetic channels 27-50 and 54-32.</p></details></div><div class="card"><h3>The gates you share</h3><p>You share six gates: belonging (19), the witness (33), inner truth (61), direction (2), ideas (11) and creativity (1). Most striking: the two gates that are his entire Life&#x27;s Work and Evolution, 19 and 33, are exactly the two gates marking her life&#x27;s direction. The same thing astrology said with her Node on his Sun, said again in a different language.</p><details class="mech"><summary>The mechanics</summary><p>Steph Nodes in gates 19/33; JB personality Sun/Earth in gates 19/33.</p></details></div><div class="card"><h3>Both of you need the cave</h3><p>Her profile is 2/4; his is 6/2. Both carry the 2, the Hermit. You each need real alone time to come back as yourselves. Recognize it in the other and never score it. Her 4 means her life moves through people; his 6 means he is in the observing years, on the roof until fifty. She brings the circle; he brings the long view.</p></div><h2>Gene Keys, together</h2><div class="card"><h3>You carry the same key in the same line</h3><p>Her SQ, the wiring from her first seven years, is Gene Key 61, line 5. His IQ, how his mind handles feeling, is Gene Key 61, line 5. Same key, same line. The 61st is the key of inner truth: Psychosis to Inspiration to Sanctity. You are both tuned to the mystery, and you recognize it in each other.</p></div><div class="card"><h3>His family keys, her nourishing key</h3><p>His Attraction is 37 (Weakness to Equality to Tenderness), the tribe and the bargain; his Core is 40 (Exhaustion to Resolve), the provider who must learn to rest. Her Life&#x27;s Work is 27 (Selfishness to Altruism), the nourisher who must not empty herself. Read together: the family runs on his resolve and her care, and the shared shadow is both of you giving past empty. Watch each other&#x27;s level.</p></div><div class="card"><h3>What her Core and his Neptune have in common</h3><p>Her deepest wound and potential is Gene Key 11: the fear her ideas will not matter, and the light when she lets them. His Neptune, the dreamer in him, sits in the same gate. He sees her ideas; it is in his dreaming. He should say so, often.</p></div><h2>Numbers, together</h2><div class="card"><h3>1 and 5, mirrored</h3><p>Her Life Path is 1 and her Birthday is 5. His Life Path is 5 and his Birthday is 1. You carry each other&#x27;s main number as a hidden talent. One is the founder, five is the explorer; both are independent, forward-moving, and neither wants to be managed.</p></div><div class="card"><h3>The relationship number: 6</h3><p>Add the Life Paths, 1 and 5, and you get 6: the number of home, family, responsibility and beauty. It is also her Soul Urge, the thing she wants underneath everything. The marriage is literally the number she was looking for.</p></div><div class="card"><h3>Her year and his</h3><p>From April 2026 she is in a 1 year: beginnings, launches, a new nine-year cycle. From February 2026 he is in a 4 year: foundations, structure, the slow build. She is starting something; he is laying the foundation under it. Do not mistake his year for slowness or hers for restlessness. It is the right division of labor.</p></div><h2>Chinese astrology, together</h2><div class="card"><h3>Her chart names him; his chart names her</h3><p>In Chinese astrology each person&#x27;s chart has a specific element that represents the spouse. For a Yang Earth woman, the husband star is Yin Wood. He is Yin Wood. For a Yin Wood man, the wife star is Yang Earth. She is Yang Earth. Each of your charts, by the system&#x27;s own rules, names the other one. This is the single most remarkable thing in the whole reading and it needs no interpretation.</p><details class="mech"><summary>The mechanics</summary><p>Ten Gods: Yi (Yin Wood) is Direct Officer for a Wu (Yang Earth) day master; Wu (Yang Earth) is Direct Wealth for a Yi day master.</p></details></div><div class="card"><h3>The vine and the mountain</h3><p>He is the vine, she is the mountain. Vines grow on mountains. He climbs because she is solid; she is alive with green because he grows on her. Neither works as well alone, and it is not a dependency; it is an ecosystem.</p></div><div class="card"><h3>Fire and wood</h3><p>Her chart is full of Fire (three Horses). His day branch is Wood. Wood feeds fire. His steadiness at the root feeds her passion. When she is burning bright, some of that fuel is him.</p></div></div></section>
+<section class="view" id="v-tools"><div class="inner"><h2 style="margin-top:22px">Tools</h2><p class="lede">The reading, turned into things you can actually do.</p>
+<div class="tool"><h3>The decision rule</h3><p>She knows in the first second. He knows after the wave. Use this when something real comes up.</p>
+<p class="q" id="dq">1. Steph, what was your first hit? Say it out loud now.</p>
+<div class="row"><button class="btn ghost" onclick="dstep(-1)">Back</button><button class="btn" onclick="dstep(1)">Next</button></div>
+<div id="dtimer" style="display:none"><div class="timer" id="tclock">24:00:00</div><div class="row"><button class="btn" onclick="startWave()">Start his 24 hours</button><button class="btn ghost" onclick="stopWave()">Reset</button></div></div></div>
+<div class="tool"><h3>Whose feeling is this?</h3><p>Her emotional center is open; his has waves. When the house feels heavy, run this before acting on it.</p>
+<p class="q" id="fq">Steph: did this feeling start before or after you were around him today?</p>
+<div class="row"><button class="btn ghost" onclick="fans('before')">Before</button><button class="btn ghost" onclick="fans('after')">After</button><button class="btn ghost" onclick="fans('reset')">Reset</button></div></div>
+<div class="tool"><h3>Energy check for Steph</h3><p>Projectors borrow Generator energy and crash later. Log how she feels after a long day next to him.</p>
+<div class="row"><button class="btn ghost" onclick="elog(1)">Fine</button><button class="btn ghost" onclick="elog(2)">Running on fumes</button><button class="btn ghost" onclick="elog(3)">Crashed</button></div><p class="note" id="enote">No entries yet.</p></div>
+<div class="tool"><h3>The playbook</h3><p>For him. Check them as they become habits.</p><div id="steps"></div><p class="note" id="pnote"></p></div>
+<div class="tool"><h3>Things worth remembering</h3><p>What she said she wants. The specific thing, not the philosophy.</p><textarea id="notes" placeholder="The time, not the philosophy."></textarea><p class="note" id="nn">Saved on this phone.</p></div>
+</div></section>
+<section class="view" id="v-sources"><div class="inner"><h2 style="margin-top:22px">Fine print</h2><p class="lede">How this was put together.</p><div class="card"><p>Both charts were calculated with the Swiss Ephemeris from the exact birth data (Steph: April 23, 1990, 12:20 PM EDT, Salisbury MD, 38.36°N 75.60°W; JerBear: February 1, 1982, 4:13 PM CST, Opelousas LA, 30.53°N 92.08°W), Placidus houses. Human Design uses the standard gate wheel (Gate 41 beginning at 2°00&#x27; Aquarius) and the design chart 88° of solar arc before birth, with type, authority, profile and cross derived from the defined channels. Gene Keys spheres follow the official planet mapping published by Gene Keys. Numerology is Pythagorean, with Y counted as a vowel only when not beside another vowel; JerBear&#x27;s name numbers are left open pending his full legal name. Chinese Four Pillars use Li Chun (Sun at 315°) as the year boundary and Jan 1, 2024 = Jia Zi as the day-count anchor. Synastry orbs: conjunction and opposition up to 8°, trine and square 6°, sextile 4°. A birth time off by fifteen minutes moves a rising sign about four degrees; everything here holds within that. None of this is destiny. It is a mirror, held up by someone who married you on purpose.</p></div>
+<div class="card"><h3>Steph's chart</h3><p class="spec" id="sp1"></p></div><div class="card"><h3>JerBear's chart</h3><p class="spec" id="sp2"></p></div></div></section>
+<nav class="tabs">
+<button data-v="us" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Us</button>
+<button data-v="her"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>Steph</button>
+<button data-v="him"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/><path d="M12 14v7"/></svg>JerBear</button>
+<button data-v="together"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Together</button>
+<button data-v="tools"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Tools</button>
+<button data-v="sources"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Sources</button>
 </nav>
 <script>
-const store = {
-  get(k, d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const tabs=[...document.querySelectorAll('nav.tabs button')];function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));tabs.forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+/* wheel */
+const SP={"Sun": 33.25, "Moon": 11.93, "Mercury": 47.52, "Venus": 348.39, "Mars": 332.06, "Jupiter": 95.75, "Saturn": 295.23, "Uranus": 279.55, "Neptune": 284.56, "Pluto": 226.77, "NorthNode": 312.94, "SouthNode": 132.94},JP={"Sun": 312.74, "Moon": 46.95, "Mercury": 311.01, "Venus": 295.0, "Mars": 197.18, "Jupiter": 219.56, "Saturn": 202.24, "Uranus": 244.05, "Neptune": 266.21, "Pluto": 206.93, "NorthNode": 112.29, "SouthNode": 292.29};const SASC=124.46,JASC=114.31,SMC=22.55,JMC=14.07;
+const SIGNS=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"],GL=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+const DESC={
+ 'S:Sun':['Steph: core self in Taurus','Steady, sensual, loyal, built for the long game, and meant to be seen doing it.'],
+ 'S:Moon':['Steph: emotional self in Aries','Feels fast and hot, says it, moves on. Needs action when upset, not a long talk.'],
+ 'S:Mercury':['Steph: mind in Taurus','Thinks slowly and thoroughly, says less than she knows. When she says it, it is settled.'],
+ 'S:Venus':['Steph: how she loves, in Pisces','Tender, romantic, intuitive. Wants to be swept, not managed.'],
+ 'S:Mars':['Steph: drive in Pisces','Pursues by feel and compassion. Withdraws when hurt rather than attacks.'],
+ 'S:Jupiter':['Steph: luck in Cancer','Good fortune through home and the inner life, often invisibly.'],
+ 'S:Saturn':['Steph: commitment in Capricorn, on his Venus','Her structure lands exactly on how he loves. The glue aspect.'],
+ 'S:Uranus':['Steph: the unexpected, in Capricorn','In exact harmony with his Jupiter. Her surprises turn out to be gifts.'],
+ 'S:Neptune':['Steph: the dreamer, in Capricorn','At a hard angle to his drive. Ask her for the specific thing.'],
+ 'S:Pluto':['Steph: depth in Scorpio, opposite his Moon','She reaches the deepest part of him. Power struggles live here if anywhere.'],
+ 'S:NorthNode':['Steph: direction, in Aquarius, on his Sun','To a fifth of a degree. Who he is, is where she is going.'],
+ 'S:ASC':['Steph: first impression, Leo','Warmth, presence, a light people turn toward.'],
+ 'J:Sun':['JerBear: core self in Aquarius, in partnership','The original thinker who finds himself through the other person.'],
+ 'J:Moon':['JerBear: emotional self in Taurus','Needs calm and routine. His feelings are tied to his standing in the world. Her Mercury and Pluto both touch this.'],
+ 'J:Mercury':['JerBear: mind in Aquarius','Big-picture, theoretical, revisable. Her Node sits here too.'],
+ 'J:Venus':['JerBear: how he loves, in Capricorn','Reliable, loyal, useful, for life. Her Saturn sits exactly here.'],
+ 'J:Mars':['JerBear: drive in Libra, at home','Fights fair, hates conflict. His drive lives inside the family.'],
+ 'J:Jupiter':['JerBear: luck in Scorpio, at home','Luck through depth and loyalty. In harmony with her Jupiter and Uranus.'],
+ 'J:Saturn':['JerBear: lessons in Libra, at home','Learned responsibility through relationships.'],
+ 'J:Uranus':['JerBear: freedom in Sagittarius','Her Mars squares this. When she pushes, he wants air.'],
+ 'J:Neptune':['JerBear: the dreamer, in Sagittarius','Sits in the same gate as her deepest wound. He sees her ideas.'],
+ 'J:Pluto':['JerBear: depth in Libra, at home','Transformation through family and fairness.'],
+ 'J:NorthNode':['JerBear: direction, in Cancer, on his own rising','His growth edge is home and care, written on his face.'],
+ 'J:ASC':['JerBear: first impression, Cancer','Warm, protective, family-first. Her Saturn sits opposite, on his partner point.']
 };
-const tabs=[...document.querySelectorAll('nav.tabs button')];
-function show(v){
-  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active', s.id==='v-'+v));
-  tabs.forEach(b=>b.classList.toggle('on', b.dataset.v===v));
-  window.scrollTo(0,0);
-  try{ history.replaceState(null,'','#'+v); }catch(e){}
-}
-tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
-const h=(location.hash||'').replace('#','');
-if(['chart','profile','texts','playbook','burgers','sources'].includes(h)) show(h);
-const glyphs=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
-const planets=[
- {g:'☉',n:'Sun',lon:33,title:'Steph: Sun in Taurus',text:'Her core. Steady, sensual, loyal, built for the long game. Mercury and Venus are here too: one solid note. Wants things real, lasting, shown not told.'},
- {g:'☽',n:'Moon',lon:118,title:'Steph: Moon in Cancer, on your Ascendant',text:'Her private self is home, closeness and belonging. It sits four degrees from your Cancer rising. She feels at home in how you move through the world.'},
- {g:'AC',n:'Ascendant',lon:114,title:'Steph: Leo rising',text:'Presence, warmth, a light people turn toward. She leads rooms without trying. Underneath, Taurus and Cancer are quieter than the entrance suggests.'},
- {g:'♀',n:'Venus',lon:15,title:'Steph: Venus in Taurus',text:'Loves through touch, food, comfort and steadiness. Wants proof, not speeches. Your Taurus Moon sits a few degrees away.'},
- {g:'♂',n:'Mars',lon:350,title:'Steph: Mars in Pisces',text:'Drives through intuition and compassion. Fights by withdrawing, not attacking. When she goes quiet, go to her.'},
- {g:'♃',n:'Jupiter',lon:96,title:'Steph: Jupiter in Cancer, near your Ascendant',text:'Luck through home and nurture, and it lands on your rising sign. Around her, you get bigger.'},
- {g:'♄',n:'Saturn',lon:295,title:'Steph: Saturn in Capricorn',text:'Discipline, structure, the long build. Your Venus in Capricorn sits in range: you are the reliable one she can build on.'},
- {g:'☉',n:'JB Sun',lon:312.5,title:'JerBear: Sun in Aquarius',text:'The original thinker who wants to fix the system. Squares her Taurus stellium: you rethink, she keeps. Let her be the keel.'},
- {g:'☽',n:'JB Moon',lon:50,title:'JerBear: Moon in Taurus, on her Sun and Venus',text:'What makes you feel safe is who she is and how she loves. Your emotional needs and her core are made of the same material.'},
- {g:'AC',n:'JB AC',lon:114,title:'JerBear: Cancer rising, North Node on it',text:'You present warm, protective, family-first, and your life is pointed toward home as growth. Her Moon and Jupiter both sit here.'},
- {g:'♃',n:'JB Jup',lon:218,title:'JerBear: Jupiter in Scorpio, trine her Moon and Jupiter',text:'Luck through depth and loyalty, flowing easily to her Cancer Moon and Jupiter. The two of you grow each other.'},
- {g:'♄',n:'JB Sat',lon:200,title:'JerBear: Saturn in Libra, square her Moon',text:'Fairness earned the hard way. In a fight it squares her Cancer Moon: fairness mode leaves her unheld. Side first, fair second.'}
-];
-const svg=document.getElementById('wheel'); const NS='http://www.w3.org/2000/svg';
-const cx=170, cy=170, R=160, Rin=118, Rp=138;
-const asc=114;
-function ang(lon){ return (180 + (lon-asc)) * Math.PI/180 * -1 + Math.PI; }
-function pt(r,lon){ const a=ang(lon); return [cx+r*Math.cos(a), cy-r*Math.sin(a)]; }
-function el(t,attrs,parent){ const e=document.createElementNS(NS,t); for(const k in attrs) e.setAttribute(k,attrs[k]); (parent||svg).appendChild(e); return e; }
-el('circle',{cx,cy,r:R,fill:'none',stroke:'#C9A3B0',"stroke-width":1});
-el('circle',{cx,cy,r:Rin,fill:'none',stroke:'#C9A3B0',"stroke-width":1,opacity:.6});
-el('circle',{cx,cy,r:60,fill:'none',stroke:'#C9A3B0',"stroke-width":1,opacity:.35});
-for(let i=0;i<12;i++){
-  const [x1,y1]=pt(Rin,i*30),[x2,y2]=pt(R,i*30);
-  el('line',{x1,y1,x2,y2,stroke:'#C9A3B0',"stroke-width":1,opacity:.7});
-  const [tx,ty]=pt((R+Rin)/2,i*30+15);
-  const t=el('text',{x:tx,y:ty+5,"text-anchor":'middle',class:'sign-label'}); t.style.fontSize='15px'; t.textContent=glyphs[i];
-}
-for(let d=0;d<360;d+=10){ const [x1,y1]=pt(Rin,d),[x2,y2]=pt(Rin-5,d); el('line',{x1,y1,x2,y2,stroke:'#C9A3B0',"stroke-width":1,opacity:.5}); }
-const [ax,ay]=pt(Rin,asc),[dx,dy]=pt(Rin,asc+180); el('line',{x1:ax,y1:ay,x2:dx,y2:dy,stroke:'#D9A441',"stroke-width":1.5,opacity:.8});
-const [mx,my]=pt(Rin,24),[ix,iy]=pt(Rin,204); el('line',{x1:mx,y1:my,x2:ix,y2:iy,stroke:'#D9A441',"stroke-width":1,opacity:.5,"stroke-dasharray":'3 3'});
-const sorted=[...planets].sort((a,b)=>a.lon-b.lon); let last=-99;
-sorted.forEach(p=>{ p.vis=p.lon; if(p.vis-last<7) p.vis=last+7; last=p.vis; });
-const readout=document.getElementById('readout');
-sorted.forEach(p=>{
-  const [x,y]=pt(Rp,p.vis); const [lx,ly]=pt(Rin,p.lon); const [lx2,ly2]=pt(Rp-11,p.vis);
-  el('line',{x1:lx,y1:ly,x2:lx2,y2:ly2,stroke:'#C9A3B0',"stroke-width":1,opacity:.6});
-  const g=el('g',{class:'planet',tabindex:0,role:'button','aria-label':p.title});
-  el('circle',{cx:x,cy:y,r:11,fill:'#6A4452',stroke:'#C9A3B0',"stroke-width":1},g);
-  const t=el('text',{x,y:y+4.5,"text-anchor":'middle'},g); t.textContent=p.g; if(p.g==='AC') t.style.fontSize='9px';
-  const sel=()=>{ document.querySelectorAll('.planet').forEach(q=>q.classList.remove('sel')); g.classList.add('sel');
-    readout.innerHTML=`<h3>${p.title}</h3><p>${p.text}</p>`; };
-  g.addEventListener('click',sel); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();sel();} });
-});
-const ct=el('text',{x:cx,y:cy-4,"text-anchor":'middle',class:'sign-label'}); ct.style.fontSize='13px'; ct.textContent='Steph · JB';
-const ct2=el('text',{x:cx,y:cy+12,"text-anchor":'middle',class:'sign-label'}); ct2.textContent='4·23 · 2·1';
-const LLS=['Words','Time','Gifts','Acts','Touch'];
-let ll=store.get('steph-ll',[0,0,0,0,0]);
-function renderLL(){
-  const box=document.getElementById('ll'); const max=Math.max(...ll);
-  box.innerHTML=LLS.map((n,i)=>`<button class="${max>0&&ll[i]===max?'hot':''}" onclick="bumpLL(${i})" aria-label="${n}: ${ll[i]}"><span class="n">${ll[i]}</span>${n}</button>`).join('');
-  const total=ll.reduce((a,b)=>a+b,0); const note=document.getElementById('ll-note');
-  if(!total) note.textContent='No data yet. Run the experiment for two weeks.';
-  else { const i=ll.indexOf(max); note.textContent=`${total} observations. Leading: ${LLS[i]} (${Math.round(max/total*100)}%). Keep running all five anyway; she notices.`; }
-}
-function bumpLL(i){ ll[i]++; store.set('steph-ll',ll); renderLL(); }
-function resetLL(){ ll=[0,0,0,0,0]; store.set('steph-ll',ll); renderLL(); }
-renderLL();
-const TXT={
- 'Check in':[
-  'No agenda. Just checking on my wife.',
-  'Week out of 10? One number, I will handle the rest.',
-  'Thinking about you. That is the whole text.',
-  'What can I take off your plate today? Real answer.'
- ],
- 'Banter':[
-  'Found out you have Leo rising. Explains the entrance. Not elaborating.',
-  'Taurus Sun, Taurus Mercury, Taurus Venus. So when you dig in, it is three against one. Noted.',
-  'Our Human Design profiles are identical. We are literally the same person. Cannot be helped.',
-  'Reminder that April 23 is a federal holiday in my house. Which is also your house.'
- ],
- 'Show her':[
-  'Dinner is handled tonight. Phones off. No plan after.',
-  'Kids are covered Saturday. The whole day is yours. Disappear.',
-  'Fixed the thing you mentioned. You do not have to think about it anymore.',
-  'Booked it. You just have to show up and be seen.'
- ],
- 'Appreciate her':[
-  'You built Mission from nothing and you still make everyone in the room feel at home. I see all of it.',
-  'The quiet stuff you do for the kids that nobody claps for. I am clapping.',
-  'Told someone today that you are the most solid person I know. Standing by it.',
-  'You hold this whole house steady. I know it costs you. Thank you.'
- ],
- 'Go deeper':[
-  'What is something you want that you have not said out loud yet?',
-  'What is a ritual of ours you would never let me change?',
-  'When you go quiet, what do you actually want me to do?',
-  'What is the thing you are building this year that is just yours?',
-  'What did Salisbury give you that Austin people do not get?'
- ],
- 'Her birthday':[
-  'Blocking April 23 now. Leo rising treatment. Spotlight.',
-  'Birthday question: big table, small table, or just us? Wrong answers accepted.',
-  'Your birthday is a produced event this year. I am producing. Non-negotiable.'
- ]
-};
-let cat=Object.keys(TXT)[0], lastIdx=-1;
-function renderCats(){ document.getElementById('cats').innerHTML=Object.keys(TXT).map(c=>`<button class="${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join(''); }
-function setCat(c){ cat=c; lastIdx=-1; renderCats(); nextTxt(); }
-function nextTxt(){ const pool=TXT[cat]; let i; do{ i=Math.floor(Math.random()*pool.length);}while(pool.length>1&&i===lastIdx); lastIdx=i; document.getElementById('txt').textContent=pool[i]; document.getElementById('copybtn').textContent='Copy'; }
-async function copyTxt(){ const t=document.getElementById('txt').textContent; const b=document.getElementById('copybtn'); try{ await navigator.clipboard.writeText(t); b.textContent='Copied'; }catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); b.textContent='Copied';}catch(_){ b.textContent='Long-press to copy'; } document.body.removeChild(ta);} setTimeout(()=>b.textContent='Copy',1500); }
-renderCats(); nextTxt();
-const notes=document.getElementById('notes'); notes.value=store.get('steph-notes','');
-let nt; notes.addEventListener('input',()=>{ clearTimeout(nt); nt=setTimeout(()=>{ store.set('steph-notes',notes.value); document.getElementById('notesnote').textContent='Saved on this phone.'; },400); document.getElementById('notesnote').textContent='Saving…'; });
-const STEPS=[
- {t:'Guard three rituals for 90 days',p:'Pick three things that already work. Do not redesign them.',w:'Aquarius Sun square Taurus stellium. The keel needs to stay the keel.'},
- {t:'Side first in the next fight',p:'Take her side before you sort out what is fair. Then be fair.',w:'Saturn in Libra square her Cancer Moon.'},
- {t:'Go to her the next time she goes quiet',p:'No questions. Just presence.',w:'Pisces Mars withdraws; Cancer Moon wants to be held first.'},
- {t:'Refill the well once a week',p:'Take something off her plate without announcing it.',w:'Gate 27 gives until empty; Gate 19 feels it first.'},
- {t:'Run all five love languages on purpose',p:'Small doses of each. Log which one lands on the Us tab.',w:'Taurus Venus leans touch and acts, but verify.'},
- {t:'Give her a covered solo day a month',p:'Kids, logistics, everything handled. She disappears, she comes back.',w:'Soul Urge 7, 2nd line, 6/2 roof time.'}
-];
-let done=store.get('steph-steps',[]);
-function renderSteps(){
-  const box=document.getElementById('steps');
-  box.innerHTML=STEPS.map((s,i)=>`<div class="step ${done.includes(i)?'done':''}">
-    <button class="chk" onclick="toggleStep(${i})" aria-pressed="${done.includes(i)}" aria-label="Mark step ${i+1} done"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></button>
-    <div class="txt"><h3>${s.t}</h3><p>${s.p}</p><div class="why">${s.w}</div></div></div>`).join('');
-  document.getElementById('pbar').style.width=(done.length/STEPS.length*100)+'%';
-  document.getElementById('pnote').textContent=`${done.length} of ${STEPS.length}`+(done.length===STEPS.length?' — application approved.':'');
-}
-function toggleStep(i){ done=done.includes(i)?done.filter(x=>x!==i):[...done,i]; store.set('steph-steps',done); renderSteps(); }
-renderSteps();
-const DEFAULT_B=[
- {n:'Cook a slow dinner together, phones off',s:'Taurus Venus, Cancer Moon'},
- {n:'A night with no plan at home',s:'Both Moons want unrushed'},
- {n:'Build or fix something in the house',s:'Taurus does, Cancer nests'},
- {n:'A dressed-up night out where she is seen',s:'Leo rising'},
- {n:'A solo day for her, fully covered by you',s:'Soul Urge 7, 2nd line'},
- {n:'A trip somewhere new, booked by you',s:'Both in a 5 year'},
- {n:'April 23, produced properly',s:'Leo rising treatment'}
-];
-let burgers=store.get('steph-burgers', DEFAULT_B.map(b=>({...b,r:0})));
-function renderBurgers(){
-  const box=document.getElementById('burgers');
-  const list=[...burgers].map((b,i)=>({...b,i})).sort((a,b)=>b.r-a.r);
-  box.innerHTML=list.map((b,k)=>`<div class="burger">
-    <div class="rank">${b.r?k+1:'·'}</div>
-    <div class="name"><b>${b.n}</b><span>${b.s||''}</span></div>
-    <div class="stars" role="group" aria-label="Rate ${b.n}">${[1,2,3,4,5].map(s=>`<button class="${b.r>=s?'on':''}" onclick="rate(${b.i},${s})" aria-label="${s} stars">★</button>`).join('')}</div>
-  </div>`).join('');
-}
-function rate(i,s){ burgers[i].r = burgers[i].r===s?0:s; store.set('steph-burgers',burgers); renderBurgers(); }
-function addBurger(){ const inp=document.getElementById('newb'); const v=inp.value.trim(); if(!v) return; burgers.push({n:v,s:'Her idea',r:0}); inp.value=''; store.set('steph-burgers',burgers); renderBurgers(); }
-document.getElementById('newb').addEventListener('keydown',e=>{ if(e.key==='Enter') addBurger(); });
-renderBurgers();
-</script>
-</body>
-</html>
+const svg=document.getElementById('wheel'),NS='http://www.w3.org/2000/svg';const cx=170,cy=170,R=160,Rin=122,asc=SASC;
+function pt(r,lon){const a=-(Math.PI/180)*(180+(lon-asc))+Math.PI;return[cx+r*Math.cos(a),cy-r*Math.sin(a)]}
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+[R,Rin,92,58].forEach((r,i)=>el('circle',{cx,cy,r,fill:'none',stroke:'#C9A3B0','stroke-width':1,opacity:i?0.6:1}));
+for(let i=0;i<12;i++){const[a,b]=pt(Rin,i*30),[c2,d]=pt(R,i*30);el('line',{x1:a,y1:b,x2:c2,y2:d,stroke:'#C9A3B0','stroke-width':1,opacity:.7});const[tx,ty]=pt((R+Rin)/2,i*30+15);const t=el('text',{x:tx,y:ty+5,'text-anchor':'middle',fill:'#C9A3B0','font-size':14});t.textContent=GL[i]}
+const ro=document.getElementById('readout');
+function ring(P,ascv,r,color,tag){const items=Object.entries(P).filter(([k])=>k!=='SouthNode').map(([k,v])=>[k,v]);items.push(['ASC',ascv]);items.sort((a,b)=>a[1]-b[1]);let last=-99;items.forEach(it=>{it[2]=it[1]-last>=9?it[1]:last+9;last=it[2]});
+ items.forEach(([k,lon,v])=>{const[x,y]=pt(r,v);const g=el('g',{style:'cursor:pointer'});el('circle',{cx:x,cy:y,r:9,fill:color,stroke:'#C9A3B0','stroke-width':.8},g);const t=el('text',{x,y:y+3.5,'text-anchor':'middle',fill:'#fff','font-size':8},g);t.textContent=k==='NorthNode'?'☊':k==='ASC'?'AC':{Sun:'☉',Moon:'☽',Mercury:'☿',Venus:'♀',Mars:'♂',Jupiter:'♃',Saturn:'♄',Uranus:'♅',Neptune:'♆',Pluto:'♇'}[k];
+ g.addEventListener('click',()=>{const d=DESC[tag+':'+k]||[k,''];ro.innerHTML=`<h3>${d[0]}</h3><p>${d[1]}</p>`})})}
+ring(SP,SASC,142,'#C2576A','S');ring(JP,JASC,106,'#2E6E8E','J');
+const ct=el('text',{x:cx,y:cy-2,'text-anchor':'middle',fill:'#C9A3B0','font-size':11,'font-family':'Fraunces,serif'});ct.textContent='Steph · JerBear';const ct2=el('text',{x:cx,y:cy+12,'text-anchor':'middle',fill:'#C9A3B0','font-size':8});ct2.textContent='outer · inner';
+function fmt(l){const s=Math.floor(l/30);return (l-30*s).toFixed(1)+'° '+SIGNS[s]}
+document.getElementById('sp1').textContent=Object.entries(SP).map(([k,v])=>k+' '+fmt(v)).join(' · ')+' · Asc '+fmt(SASC)+' · MC '+fmt(SMC);
+document.getElementById('sp2').textContent=Object.entries(JP).map(([k,v])=>k+' '+fmt(v)).join(' · ')+' · Asc '+fmt(JASC)+' · MC '+fmt(JMC);
+/* decision tool */
+const DQ=['1. Steph, what was your first hit? Say it out loud now. Do not explain it.','2. JerBear, say it: "Let me ride the wave." That is not a no.','3. Start his 24 hours. Nobody re-litigates until the clock runs out.','4. Revisit. If her hit and his settled feeling agree, go. If not, that is information, not a fight.'];let di=0;
+function dstep(n){di=Math.max(0,Math.min(DQ.length-1,di+n));document.getElementById('dq').textContent=DQ[di];document.getElementById('dtimer').style.display=di===2?'block':'none'}
+let wend=store.get('wave-end',null),wt=null;function tick(){if(!wend)return;const s=Math.max(0,Math.floor((wend-Date.now())/1000));const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');document.getElementById('tclock').textContent=h+':'+m+':'+x;if(s===0){clearInterval(wt);document.getElementById('tclock').textContent='Wave done. Revisit.'}}
+function startWave(){wend=Date.now()+86400000;store.set('wave-end',wend);clearInterval(wt);wt=setInterval(tick,1000);tick()}function stopWave(){wend=null;store.set('wave-end',null);clearInterval(wt);document.getElementById('tclock').textContent='24:00:00'}if(wend){wt=setInterval(tick,1000);tick();di=2;dstep(0)}
+/* feeling tool */
+function fans(a){const q=document.getElementById('fq');if(a==='reset')q.textContent='Steph: did this feeling start before or after you were around him today?';else if(a==='before')q.textContent='Probably yours. Honor it: your Aries Moon wants to act on it, not sit in it. Do one concrete thing.';else q.textContent='Probably his wave, amplified. Name it out loud: "Is this yours?" If it is, it is his to ride, and you can set it down.'}
+/* energy */
+let en=store.get('energy',[]);function elog(v){en.push([Date.now(),v]);en=en.slice(-30);store.set('energy',en);renderE()}function renderE(){const n=document.getElementById('enote');if(!en.length){n.textContent='No entries yet.';return}const last7=en.slice(-7);const c=last7.filter(e=>e[1]===3).length,f=last7.filter(e=>e[1]===2).length;n.textContent=`${en.length} entries. Last 7: ${c} crashed, ${f} on fumes. `+(c+f>=3?'She is borrowing his energy. Schedule rest she did not earn in your eyes.':'Holding steady.')}renderE();
+/* playbook */
+const STEPS=['Ask for her first hit before you give yours.','Say "let me ride the wave" instead of answering on the spot.','Ask "is this yours or mine?" when the house feels heavy.','Protect her rest before she needs it.','Ask for the specific thing; give the time, not the philosophy.','Tell her an idea of hers mattered, out loud, this week.','Guard one ritual that already works. Do not redesign it.','Plan April 23 like a production.'];let done=store.get('steps',[]);
+function renderS(){document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<div class="step ${done.includes(i)?'done':''}"><button class="chk" onclick="tog(${i})"></button><div class="t">${s}</div></div>`).join('');document.getElementById('pnote').textContent=done.length+' of '+STEPS.length+' are habits.'}function tog(i){done=done.includes(i)?done.filter(x=>x!==i):[...done,i];store.set('steps',done);renderS()}renderS();
+const notes=document.getElementById('notes');notes.value=store.get('notes','');let nt;notes.addEventListener('input',()=>{clearTimeout(nt);nt=setTimeout(()=>{store.set('notes',notes.value);document.getElementById('nn').textContent='Saved on this phone.'},400);document.getElementById('nn').textContent='Saving…'});
+</script></body></html>
